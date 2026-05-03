@@ -1,5 +1,7 @@
 # Docs Release Announcement — Slack Skill
 
+*This repository contains skills I created.*
+
 A Slackbot skill that generates ready-to-post documentation release announcements from release notes or technical content. Paste in your release notes and a documentation link, and the skill produces a formatted, copy-pasteable Slack post in seconds.
 
 ## What it does
