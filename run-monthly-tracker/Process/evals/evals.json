@@ -1,0 +1,30 @@
+{
+  "skill_name": "github-monthly-tracker",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Run the sprint doc tracker for 2026-06",
+      "expected_output": "Workflow runs with args { month: '2026-06' }, queries GitHub for issues closed between 2026-06-01 and 2026-07-01 assigned to the current user, follows any GitHub PR links, and publishes a Google Doc titled 'June 2026 — Documentation Updates — Doc Tracker' with tickets grouped by product. A shareable Google Doc URL is returned."
+    },
+    {
+      "id": 2,
+      "prompt": "Generate my monthly doc report for last month",
+      "expected_output": "Skill triggers and prompts the user to clarify the month in YYYY-MM format (or infers the previous calendar month from today's date), then runs the workflow in month mode and produces a Google Doc."
+    },
+    {
+      "id": 3,
+      "prompt": "Run the monthly tracker for milestone \"June 2026\"",
+      "expected_output": "Workflow runs with args { milestone: 'June 2026' }, resolves the milestone, queries closed issues in that milestone assigned to the current user, follows GitHub PR links, and publishes a Google Doc titled '<MilestoneName> — Doc Tracker'. A shareable Google Doc URL is returned."
+    },
+    {
+      "id": 4,
+      "prompt": "I have no GitHub issues showing up for 2026-05, what happened?",
+      "expected_output": "Skill runs for 2026-05 and correctly reports that no closed work items were found for that month — no Google Doc is created. The message is clear and actionable (e.g., suggests checking gh auth or whether tickets were closed in a different status)."
+    },
+    {
+      "id": 5,
+      "prompt": "What documentation work did I complete in the last milestone?",
+      "expected_output": "Skill triggers and asks the user for the milestone name or number (since no month or milestone identifier was provided), then runs the workflow once that information is supplied."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "skill_name": "create-video-script",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Create a video script for ~/Documents/GitHub/docs-[product]/modules/ROOT/pages/configure-horizontal-autoscaling.adoc",
+      "expected_output": "Skill reads the file, confirms it meets the Procedure Flow eligibility criterion (multi-step UI procedure), reads all 4 reference files from references/, generates a 3-column markdown table script with Introduction, numbered sections, and Outro, validates CX style (no permissive language, 300-400 words of narration, correct outro text), and publishes to Google Docs returning a shareable URL with word count and estimated run time."
+    },
+    {
+      "id": 2,
+      "prompt": "Generate a video script for ~/Documents/GitHub/docs-[product]/modules/ROOT/pages/cli-reference.adoc",
+      "expected_output": "Skill reads the file, evaluates it against the three eligibility criteria, and determines it is NOT eligible — the content is primarily reference material (CLI command reference). Skill explains which criteria were not met and stops without creating a script or publishing to Google Docs."
+    },
+    {
+      "id": 3,
+      "prompt": "Write a video script for the [product] monitoring page",
+      "expected_output": "Skill recognizes that no .adoc file path was provided and asks the user for the full path to the .adoc file before proceeding. It does not guess a file path or attempt to search for one."
+    },
+    {
+      "id": 4,
+      "prompt": "Create a video script for ~/Documents/GitHub/docs-[product]/modules/ROOT/pages/[product]-release-notes.adoc",
+      "expected_output": "Skill reads the file, finds it is empty (0 lines, pure include of another component), determines it is NOT eligible — no substantive content to script. Explains clearly that the page has no content to work with and stops without creating a script."
+    },
+    {
+      "id": 5,
+      "prompt": "Create a video script for ~/Documents/GitHub/docs-[product]/modules/ROOT/pages/use-monitoring.adoc",
+      "expected_output": "Skill reads the file, confirms eligibility (Complexity or Procedure Flow criterion met for a monitoring procedure), reads all 4 reference files, generates a correctly structured 3-column script, passes CX style validation (no 'allow/let/enable' for users, no ampersands, correct outro), and publishes to Google Docs returning a URL. Estimated run time is within the 3-minute limit."
+    },
+    {
+      "id": 6,
+      "prompt": "Create a video script for ~/Documents/GitHub/docs-[product]/modules/ROOT/pages/security-architecture.adoc — the page has a key architecture diagram",
+      "expected_output": "Skill reads the file and evaluates eligibility. The page is primarily a concept/architecture overview with visuals — skill either confirms it meets the Complexity criterion (hard to visualize with text alone) and proceeds, or correctly identifies it as better suited to a different format and explains why. If it proceeds, the Action on screen column includes instructions for the video team to show the architecture diagram. If ineligible, it explains the reasoning clearly and stops."
+    }
+  ]
+}

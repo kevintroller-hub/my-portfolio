@@ -1,1 +1,13 @@
 .DS_Store
+.claude/
+*.local.json
+
+# Not published (personal, licensed, or internal content)
+*.pdf
+*.woff2
+doc-drift/
+docs-ui-mockup/antora-ui/
+check-resume-role/Workflow/
+**/Reports/
+check-resume-role/Roles/
+**/sprint-doc-tracker-workspace/

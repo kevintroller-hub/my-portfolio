@@ -1,0 +1,40 @@
+{
+  "skill_name": "fix-cx-build",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Fix the cx build",
+      "expected_output": "Prints the prerequisite list, probes Google and GitHub without requiring a vendor MCP, then fixes from GitHub remotes. Ends by showing Issues Ready to Fix and Issues to Check for Fixing, and asks whether to create PRs for the first table. Does not start second-table questions or open PRs until the writer answers yes or no."
+    },
+    {
+      "id": 2,
+      "prompt": "Fix the build",
+      "expected_output": "Same as id 1. Trigger phrase 'fix the build' loads this skill. Error, warn, and info rows are in default scope. Branch existence and file contents come from GitHub remotes, never the writer's local checkout."
+    },
+    {
+      "id": 3,
+      "prompt": "Fix the build — docs-[product] only",
+      "expected_output": "Reads the full Build Log but only processes rows that map to docs-[product]. Separate PRs if errors exist on multiple sheet Branch values. Other repos are listed as out of scope."
+    },
+    {
+      "id": 4,
+      "prompt": "The build log has target of xref not found: general::foo.adoc in get-started.adoc",
+      "expected_output": "Searches GitHub for antora.yml name: general and for foo.adoc on the relevant remote branch. If found, updates the xref. If not found, puts the row in Issues to Check for Fixing with Issues set to xref target does not exist (`get-started.adoc` Line N). N is the Build Log line when the sheet has one; otherwise N is the line of that xref in the file. Write the word Line before the number, not get-started.adoc:N. The per-row question names the missing target and the source file separately, for example xref target (`foo.adoc`) does not exist in `get-started.adoc` Line N. Does not invent a destination. Proposed solutions are a markdown list under the table, not HTML <br> inside a cell."
+    },
+    {
+      "id": 5,
+      "prompt": "Yes",
+      "expected_output": "Opens the Issues Ready to Fix pull requests immediately and shows the Pull requests created table with those URLs. Does not wait for Issues to Check for Fixing. Then asks the first second-table row. The Issue line names the missing target and the source file separately, with the source line number."
+    },
+    {
+      "id": 6,
+      "prompt": "No",
+      "expected_output": "Does not open Issues Ready to Fix pull requests. Asks the first Issues to Check for Fixing row. After every second-table row is answered, opens pull requests only for agreed second-table fixes and shows one Pull requests created table. Each pull request body uses the Summary bullets, File / Level / Logged message / Fix table, and Test plan."
+    },
+    {
+      "id": 7,
+      "prompt": "A",
+      "expected_output": "If this is not the last second-table row, applies the chosen fix locally and asks the next row. If this is the last row and that repo already has a pull request from the first table, pushes the new commits onto that pull request and does not open a second one. Opens a new pull request only for a repo that does not have one yet. Then shows one Pull requests created table with every PR URL from both tables. Pull request bodies keep the same Summary, table, and Test plan structure."
+    }
+  ]
+}

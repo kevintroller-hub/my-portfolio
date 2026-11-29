@@ -1,0 +1,20 @@
+{
+  "skill_name": "draft-doc-from-issue",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Draft the doc change for #1102931 — it's a doc bug on the log integration page. The target file is [product]/modules/ROOT/pages/integrate-log-system.adoc and I'm on the branch issue-1102931-splunk-logs.",
+      "expected_output": "Agent reads the GitHub issue, and because the issue lacks config detail, gathers the missing specifics from a related issue and/or a Slack thread. It produces a drafted .adoc change in active voice using contractions (don't/doesn't) and this/these instead of 'the following', shows a before/after diff, and lists a Sources section citing the issue numbers and Slack permalink. It does not commit until the writer approves, then commits with a message referencing #1102931, pushes, and opens a PR."
+    },
+    {
+      "id": 2,
+      "prompt": "Here's a GitHub issue #1200455 asking us to document a new retry limit on the [connector name]. Write the change for the connector reference page on my current branch.",
+      "expected_output": "Agent analyzes the issue. If the issue already contains the exact retry limit and behavior, it drafts directly from the issue and notes that all detail came from #1200455. The drafted prose follows the style rules (active voice, contractions, no 'the following'). Sources are cited, and after approval the change is committed, pushed, and a PR is opened linking the issue."
+    },
+    {
+      "id": 3,
+      "prompt": "Draft the doc update requested in #1305012 — it just says 'update docs for the new bulk export feature' with no other detail.",
+      "expected_output": "Agent reads the thin issue, searches related GitHub issues (milestone siblings, label matches) and Slack for the feature specifics, and finds nothing concrete. Rather than inventing behavior, it reports that the change can't be drafted accurately yet and lists the specific open questions to confirm with the developer team (for example exact field names, limits, versions). It does not draft speculative content or open a PR."
+    }
+  ]
+}

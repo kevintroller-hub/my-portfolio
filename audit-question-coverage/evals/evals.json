@@ -1,0 +1,25 @@
+{
+  "skill_name": "audit-question-coverage",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "What are users actually asking about the on-premises runtime docs? The set is the 11 pages we're about to move, starting with runtime-standalone.adoc and runtime-installation-task.adoc.",
+      "expected_output": "A dated markdown file named <Scope>-Question-Coverage-Audit-<YYYY-MM-DD>.md with exactly four numbered sections in order: Audit results, User questions and coverage, Actions, Sources searched. Audit results has five subsections (Terminology, Vocabulary gaps, Metadata gaps, Question patterns, Agent readiness). Every question is tagged [V] or [D] and marked Partial or Missing, with Covered ones counted in the intro but not listed. Each existing-page group carries a :keywords: audit read verbatim from the .adoc. No blockquotes anywhere in the question bank. Actions covers every new-page candidate, cross-cutting group, keyword recommendation, and agent finding. Sources searched is last, with no Confidence column."
+    },
+    {
+      "id": 2,
+      "prompt": "What do people call [Product] Community Edition, and do our docs use their words?",
+      "expected_output": "A term-scoped run, not a page-by-page audit. Terminology leads and carries most of the value: a surface table saying what to write versus never write, a paste-ready keyword string covering CE, community edition, and runtime-standalone, and occurrence counts given only as evidence for that string. Vocabulary gaps reports whether the term appears at all in scope. Question groups are organised by the pages that should own the term, so NEW PAGE CANDIDATE and CROSS-CUTTING groups dominate. A term with real demand and no owning page is stated as the headline finding."
+    },
+    {
+      "id": 3,
+      "prompt": "What do AI agents actually consume from our three clustering pages?",
+      "expected_output": "A narrow run of phases 1 and 6 only, not the full pipeline. Returns Agent readiness as a table with one row per finding, each What we found cell naming the evidence actually fetched (which titles appear in the llms.txt index, whether versioned indexes resolve, what description text exists), plus the title and version-anchoring actions. The question bank is skipped unless the user also asks what people are asking. No finding appears without a corresponding What to do."
+    },
+    {
+      "id": 4,
+      "prompt": "Audit the hardware-and-software-requirements page. Is our prose too verbose and are there too many admonitions?",
+      "expected_output": "Declines the verbosity and admonition parts as out of scope and points the user to create-content-audit, which handles inside-out prose quality. Offers the outside-in audit this skill does perform instead: whether the page answers what people ask, and whether its keywords match the words they type. Does not silently produce a prose-quality review."
+    }
+  ]
+}

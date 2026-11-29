@@ -1,0 +1,35 @@
+{
+  "skill_name": "create-content-audit",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Run a full content audit on the docs-[product] repository at ~/Documents/GitHub/docs-[product]",
+      "expected_output": "Skill runs all 7 phases: discovers .adoc files via find/wc, evaluates nav structure against Big Bucket Framework, scans for verbose language and admonition density, checks page lengths (flagging thin <20 line and oversized >400 line pages), audits titles and short descriptions, maps content gaps to user journey phases, checks xref quality and See Also coverage, and runs AI readability checks. Produces a self-contained HTML report saved to Reports/[product]-audit-<date>.html with tabbed navigation, stat cards, and prioritized action items."
+    },
+    {
+      "id": 2,
+      "prompt": "Audit the [product] docs for thin pages and verbose language",
+      "expected_output": "Skill runs at minimum Phases 3 and 4 against the [product] repo. Reports files under 20 lines (thin content), files over 400 lines (splitting candidates), and per-file counts of verbose phrases ('you can', 'have the option to', etc.). Saves a scoped HTML report to Reports/ and communicates the full path to the user."
+    },
+    {
+      "id": 3,
+      "prompt": "How well is the docs-[product] repo optimized for AI retrieval?",
+      "expected_output": "Skill triggers Phase 7 (AI Readability). Reads Assests/ai-content-optimization.md before scoring. Checks section sizing, self-contained sections (scans for 'see above'/'see below'), orphaned pronouns, generic link text, short description coverage, code sample quality, and parent page completeness. Scores each criterion ✅/⚠️/❌ in the AI Readability tab of the HTML report with specific file-level evidence."
+    },
+    {
+      "id": 4,
+      "prompt": "Perform a content strategy audit on docs-[product] — I want to know if we have content gaps and whether the nav structure follows best practices",
+      "expected_output": "Skill runs Phase 1 (discovery), Phase 2 (structure — evaluates nav against Big Bucket Framework with required sections like Getting Started, Troubleshooting, Reference), and Phase 5 (content gaps — maps files to user journey phases and flags phases with zero or thin coverage). Findings appear in Structure and Content Gaps tabs of the HTML report with specific recommendations."
+    },
+    {
+      "id": 5,
+      "prompt": "Check if there are any image accessibility issues in the docs-[product] repository",
+      "expected_output": "Skill runs the image alt text check from Phase 3: `grep -rn 'image::.*\\[\\]' modules/ROOT/pages/` to find images with missing alt text. Reports each offending file and line number in the Quality tab of the HTML report, flagged as a P1 or P2 action item."
+    },
+    {
+      "id": 6,
+      "prompt": "I want a full content audit but I only need the action items, not the full tabbed report",
+      "expected_output": "Skill runs all 7 phases to gather findings, then produces the HTML report as specified (the output format is fixed). The Action Items tab is included with P1/P2/P3 prioritized tables. Skill does not skip the report format or produce a plain text list instead — the HTML report is always the output."
+    }
+  ]
+}

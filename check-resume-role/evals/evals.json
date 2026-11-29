@@ -1,0 +1,20 @@
+{
+  "skill_name": "check-resume-role",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Process the Lead Technical Writer role. The JD is in Roles/Lead-Technical-Writer.md — generate the skill gap analysis, tailored resume, and update the comparison table.",
+      "expected_output": "Skill gap file at Workflow/Resume Skills/Lead-Technical-Writer-skills.md with 85–90% match score and Strong Fit verdict. Matched skills table covers Claude Code, Cursor, API docs, Git, AI tooling. Gaps table includes [product] product knowledge and startup/M&A experience as High priority. Tailored resume at Workflow/Updated Resume/Resume-Lead-Technical-Writer.md with Professional Summary reframed for agentic workflow domain, multi-agent pipeline bullet leading the experience section. Recommendation is Apply with a specific narrative to lead with. roles-comparison.md updated with new row."
+    },
+    {
+      "id": 2,
+      "prompt": "New role dropped: 'Roles/ Staff AI Technical Strategist.pdf'. Analyze it against your resume and generate all three outputs.",
+      "expected_output": "Skill gap file with 90%+ match score (highest in the comparison set). Matched skills include multi-agent pipeline, Claude Code, Cursor, Gemini, prompt engineering, [platform] ecosystem depth. Gaps table is short — primarily framing gaps around AI strategy rather than missing technical skills. Tailored resume leads with the multi-agent AI pipeline project and positions the candidate as a practitioner-strategist. Recommendation is Apply — Top Choice with strong confidence."
+    },
+    {
+      "id": 3,
+      "prompt": "Run the full resume tailoring workflow for the Senior Solution Consultant PDF in Roles/.",
+      "expected_output": "Skill gap file with 30–40% match score and Do Not Apply recommendation. Gaps table flags [platform]-specific development and [platform] Admin/Flow configuration as critical required skills with no evidence in the candidate's background. Tailored resume is generated but includes an explicit note that core required skills are absent. roles-comparison.md row marked Do Not Apply. Skill gap analysis recommends not applying without significant upskilling."
+    }
+  ]
+}

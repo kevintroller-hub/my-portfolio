@@ -1,0 +1,34 @@
+# audit-question-coverage
+
+> Back to the [skills index](../README.md)
+
+Finds out what people actually ask about a topic, in their own words, and measures the docs against that demand.
+
+## What it does
+
+- Builds a question bank from real user and AI-agent demand: questions, tasks, search terms, and complaints.
+- Checks whether the docs answer each question, and whether they use the words people search for.
+- Reviews keywords, metadata, terminology, and agent readiness (what an agent retrieves for a question).
+- Produces a report with one question group per page, plus groups for new pages and cross-cutting gaps.
+
+Use it before you rewrite, move, rename, or retitle docs.
+
+## Scope
+
+The scope can be a whole doc set, a few pages, or a single page. The report format stays the same; only the number of groups changes.
+
+## How to use
+
+```
+What are users asking about the on-premises runtime docs, and where are the gaps?
+```
+
+## What's in this folder
+
+| Path | Purpose |
+| --- | --- |
+| `SKILL.md` | Audit method and scope rules |
+| `references/output-template.md` | Report template |
+| `references/where-to-search.md` | Sources to mine for real questions |
+| `scripts/render-html.py` | Renders the report as HTML |
+| `evals/evals.json` | Test prompts for the skill |

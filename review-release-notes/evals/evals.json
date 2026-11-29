@@ -1,0 +1,25 @@
+{
+  "skill_name": "review-release-notes",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review these release notes:\n\nWhat's New:\n- Updated the backend API to use new authentication framework for improved security.\n\nFixed Issues:\n- Fixed an issue that raised NoSuchBeanDefinitionException errors when deploying policies. | W-12345678",
+      "expected_output": "Should flag multiple issues: (1) What's New item focuses on technical implementation instead of user benefit, (2) Fixed Issues item uses 'Fixed an issue' preamble. Should provide before/after suggestions for both."
+    },
+    {
+      "id": 2,
+      "prompt": "Review these release notes:\n\nWhat's New:\n- The com.fasterxml.jackson.core library is upgraded to 2.13.1 to address reported security vulnerabilities.\n\nFixed Issues:\n- The Jackson Databind library is updated to com.fasterxml.jackson.core:jackson-databind:2.13.2.2 to fix reported security vulnerabilities. | W-10920464",
+      "expected_output": "Should validate both items follow correct patterns. Should trigger cross-section alert for the Fixed Issues entry, noting it correctly appears in What's New section."
+    },
+    {
+      "id": 3,
+      "prompt": "Review these release notes:\n\nWhat's New:\n- Auto-retry is now enabled by default.\n\nFixed Issues:\n- The default connection timeout is now 60 seconds, instead of 30 seconds. | W-11111111",
+      "expected_output": "Should flag What's New item as missing context (doesn't explain previous behavior). Should validate Fixed Issues pattern but trigger cross-section alert because this behavior change needs What's New entry with additional context."
+    },
+    {
+      "id": 4,
+      "prompt": "Review this release notes file that only has a Fixed Issues section with no What's New section.",
+      "expected_output": "Should detect only Fixed Issues section is present, review it according to Fixed Issues guidelines, and not complain about missing What's New section. Should still perform cross-section detection."
+    }
+  ]
+}

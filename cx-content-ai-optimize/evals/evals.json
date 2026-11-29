@@ -1,0 +1,20 @@
+{
+  "skill_name": "cx-content-ai-optimize",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Make this deployment page AI-ready. It has a section that says: \"Deployment uses workers to size the app. In version 1 you scale by adding workers; in version 2 you use replicas. Deploy it and monitor it in the management console.\"",
+      "expected_output": "Splits the blended version-specific behavior into separate product-scoped sections, adds an \"Applies to\" line or product name in the first sentence of each deployment section, and replaces orphaned pronouns (\"it\") with the named app/product. Preserves the source format and flags any section where the applicable product version can't be determined from the source."
+    },
+    {
+      "id": 2,
+      "prompt": "Optimize this scripting language reference section for retrieval. It shows only a transform script with no sample data, under a heading called \"Overview.\"",
+      "expected_output": "Adds a realistic sample input payload and the resulting output payload so the sample is a runnable pair, leads the sample with a sentence stating what it does and when to use it, replaces the generic \"Overview\" heading with a task/intent-shaped heading naming the transformation, and confirms the section is self-contained and 150-380 words. Does not invent output values not derivable from the script; flags them as a gap if ambiguous."
+    },
+    {
+      "id": 3,
+      "prompt": "This HTTP Connector troubleshooting page buries error fixes in prose paragraphs. Make it agent-ready.",
+      "expected_output": "Restructures error content into individually addressable entries keyed by the exact error string (e.g. HTTP:CONNECTIVITY), each mapping the verbatim error to its cause and fix, grouped as a discoverable error reference. Keeps error strings verbatim (no paraphrasing) and flags any error missing a documented cause or fix as a gap for an SME."
+    }
+  ]
+}

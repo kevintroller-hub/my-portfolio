@@ -1,0 +1,25 @@
+{
+  "skill_name": "create-release-notes",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Create release notes for [Connector] v10.18 with these items: 1) Added bulk API 2.0 support (ticket TICKET-12345678 - new feature), 2) Fixed NPE when using OAuth (ticket TICKET-87654321 - bug)",
+      "expected_output": "Should generate AsciiDoc with What's New section containing bulk API 2.0 feature with user benefit focus, and Fixed Issues table with the NPE fix. Should include :page-revdate: attribute. Should remind about documentation xrefs and by-date-index update."
+    },
+    {
+      "id": 2,
+      "prompt": "Create release notes for a security fix: Jackson library upgraded from 2.13.1 to 2.13.2.2 for CVE-2022-12345 (ticket TICKET-11111111)",
+      "expected_output": "Should detect this as a cross-section item. Should generate What's New entry without ticket number and Fixed Issues entry with ticket number. Should flag as cross-section alert."
+    },
+    {
+      "id": 3,
+      "prompt": "Add a new release to an existing release notes file for [Product] v2.5.0 with default timeout behavior change from 30s to 60s (ticket TICKET-22222222)",
+      "expected_output": "Should detect this as a behavior change requiring cross-section treatment. Should generate What's New entry with before/after context and Fixed Issues entry with ticket. Should ask for existing file path. Should update :page-revdate: attribute."
+    },
+    {
+      "id": 4,
+      "prompt": "Create release notes from engineering notes: 'Refactored backend cache layer for better performance, added Redis support'",
+      "expected_output": "Should transform technical implementation detail into user-facing benefit. Should suggest something like 'Cache performance is improved with the new Redis-based caching mechanism.' Should ask clarifying questions about user benefit and whether there's a work item ticket."
+    }
+  ]
+}
