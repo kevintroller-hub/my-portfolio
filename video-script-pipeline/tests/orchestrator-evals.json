@@ -1,0 +1,20 @@
+{
+  "skill_name": "orchestrator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Run a single-file test run for docs-product-a using deploy-app.adoc. Skill folder is [skill-folder].",
+      "expected_output": "Orchestrator runs test mode: processes one file through all 3 phases (write, review, log). Test run output block shows Script saved locally with a valid .md path and CSV row logged YES. No Google Docs step. Returns a confirmation that the test completed and the pipeline is ready for full batch."
+    },
+    {
+      "id": 2,
+      "prompt": "Run the full pipeline for docs-product-a with 42 VIDEO_NEEDED files. Skill folder is [skill-folder]. GitHub folder is [github-folder].",
+      "expected_output": "Orchestrator batches into parallel groups of 4-8, runs script-writer agents (Phase A), then peer-reviewer agents (Phase B), then logs all approved scripts with local .md file paths to CSV (Phase C). After completion, calls verify-workflow and generate-completion-report. Completion report saved as local .md. No Google Docs step at any phase. Returns summary of scripts_generated, scripts_reviewed, and csv_entries_logged."
+    },
+    {
+      "id": 3,
+      "prompt": "Run the pipeline for docs-product-a. Some files already have entries in video-script-tracker.csv: deploy-app.adoc and configure-load-balancer.adoc. Skill folder is [skill-folder].",
+      "expected_output": "Orchestrator reads video-script-tracker.csv before processing, identifies deploy-app.adoc and configure-load-balancer.adoc as already processed (status 'Script created'), skips them, and only processes the remaining VIDEO_NEEDED files. Returns a log showing which files were skipped and which were processed."
+    }
+  ]
+}

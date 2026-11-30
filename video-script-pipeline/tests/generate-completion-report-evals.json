@@ -1,0 +1,15 @@
+{
+  "skill_name": "generate-completion-report",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Generate the completion report for a single-repo run. Skill folder is [skill-folder]. Run data: docs-product-a, 152 files analyzed, 42 scripts generated, 8 flagged, 102 skipped, start time 14:30, end time 15:45.",
+      "expected_output": "Skill generates a report with all 12 required sections, saves it as a local .md file to Video Logs/docs-product-a/completion-report-docs-product-a-[date].md, and returns the local file path. No Google Docs publishing. Section 8 lists generated scripts with local file paths. No section is blank or contains placeholder text."
+    },
+    {
+      "id": 2,
+      "prompt": "Generate the completion report for a multi-repo run. Skill folder is [skill-folder]. Repos: docs-product-a (42 scripts generated) and docs-product-b (18 scripts generated). Combined run.",
+      "expected_output": "Skill generates a summary report plus two per-repo reports. Summary saved to Video Logs/completion-report-[date].md. Per-repo files saved to Video Logs/docs-product-a/ and Video Logs/docs-product-b/. All three files are saved locally. Returns local file paths for all three reports."
+    }
+  ]
+}

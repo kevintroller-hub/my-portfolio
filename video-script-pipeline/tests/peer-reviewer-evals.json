@@ -1,0 +1,15 @@
+{
+  "skill_name": "peer-reviewer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review this script: [skill-folder]/Video Scripts/docs-product-a/deploy-to-cloud-video-script.md. The script has correct 3-column format, standard intro/outro, numbered steps, and no PII.",
+      "expected_output": "Agent reads the .md script file, verifies 3-column table structure, confirms intro and outro rows are present and correct, checks for PII in all cells, verifies step numbering. Returns status APPROVED, no rework items, and the script file path. Does not modify the file directly."
+    },
+    {
+      "id": 2,
+      "prompt": "Review this script: [skill-folder]/Video Scripts/docs-product-b/product-b-configure-oauth-video-script.md. The script contains a user email address in a Voice over cell, is missing the outro row, and has inconsistent step numbering.",
+      "expected_output": "Agent identifies 3 specific issues: (1) PII found — user email address in Voice over cell, (2) missing Outro row, (3) inconsistent step numbering. Returns status NEEDS REWORK with all 3 issues listed explicitly. Does not modify the script file. Does not approve with caveats — issues must be fixed before re-review."
+    }
+  ]
+}

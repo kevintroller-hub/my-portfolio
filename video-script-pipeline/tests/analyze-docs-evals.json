@@ -1,0 +1,20 @@
+{
+  "skill_name": "analyze-docs",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Analyze docs-product-a at [github-folder]/ and classify all .adoc files for video potential.",
+      "expected_output": "Skill scans all .adoc files in docs-product-a (excluding /partials/ and /attributes/ folders), classifies each as VIDEO_NEEDED, FLAGGED, or SKIP with a brief reason for each, and returns a JSON object with all three lists plus total_files and exclusions counts. No excluded folders are scanned."
+    },
+    {
+      "id": 2,
+      "prompt": "I need to know which files in docs-product-b would make good videos. GitHub folder is ~/Documents/GitHub/.",
+      "expected_output": "Skill reads at least 50-100 lines of each .adoc file, identifies UI procedures with 3+ steps as VIDEO_NEEDED, flags ambiguous content (mixed concept + UI, very short procedures), marks conceptual and reference topics as SKIP, and returns structured JSON with all classifications and reasons."
+    },
+    {
+      "id": 3,
+      "prompt": "Audit docs-product-d for video candidates. We already have scripts for deploy-app.adoc and configure-oauth.adoc.",
+      "expected_output": "Skill checks video-script-tracker.csv before classifying, marks deploy-app.adoc and configure-oauth.adoc as SKIP (already processed), classifies remaining files normally, and ensures those two files do not appear in the VIDEO_NEEDED list."
+    }
+  ]
+}

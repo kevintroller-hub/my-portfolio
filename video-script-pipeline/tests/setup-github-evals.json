@@ -1,0 +1,20 @@
+{
+  "skill_name": "setup-github",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I want to generate video scripts for the docs-product-a repository. My GitHub folder is at ~/Documents/GitHub/.",
+      "expected_output": "Skill detects or accepts the GitHub folder path, discovers all docs-* repositories excluding the 4 excluded folders, confirms the selection of docs-product-a, and returns a JSON object with github_folder, discovered_repos, selected_repos set to [docs-product-a], and mode set to single."
+    },
+    {
+      "id": 2,
+      "prompt": "Run the video script workflow for all repositories.",
+      "expected_output": "Skill auto-detects the GitHub folder (or prompts if not found), discovers all valid docs-* repositories, presents the full list excluding the 4 excluded folders, asks the user to confirm Option A (all), and returns a JSON object with mode set to all and all discovered repos in selected_repos."
+    },
+    {
+      "id": 3,
+      "prompt": "I want to process docs-product-b and docs-product-d. My repos are in [github-folder]/.",
+      "expected_output": "Skill validates the provided path, discovers repositories, presents the discovered list, accepts the user's selection of both repos, and returns a JSON object with mode set to specific and selected_repos containing both repositories."
+    }
+  ]
+}

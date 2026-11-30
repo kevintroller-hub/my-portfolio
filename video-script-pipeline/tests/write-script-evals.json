@@ -1,0 +1,15 @@
+{
+  "skill_name": "write-script",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Generate a video script for [github-folder]/docs-product-a/modules/ROOT/pages/deploy-to-cloud.adoc. Save it to the Video Scripts/docs-product-a/ folder.",
+      "expected_output": "Skill reads the .adoc file and the 5 reference files, generates a script in the 3-column table format (Section | Voice over | Action on screen), saves the file as deploy-to-cloud-video-script.md, returns a confirmation with file path and Voice over word count between 300-400. Outro Voice over is exactly 'Thank you for watching and see you in the next video.'"
+    },
+    {
+      "id": 2,
+      "prompt": "Write a video script for [github-folder]/docs-product-b/modules/ROOT/pages/configure-oauth-policy.adoc for docs-product-b.",
+      "expected_output": "Script uses the 3-column table format, Introduction row has 'Standard intro' in the Action on screen column, Outro row has 'Standard outro' in Action on screen, numbered rows have specific UI instructions, no PII in any column, and the local .md file is saved to Video Scripts/docs-product-b/."
+    }
+  ]
+}

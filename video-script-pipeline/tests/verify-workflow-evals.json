@@ -1,0 +1,15 @@
+{
+  "skill_name": "verify-workflow",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Verify the workflow for docs-product-a. Skill folder is [skill-folder]. Analysis results: 42 VIDEO_NEEDED, 8 FLAGGED, 102 SKIP.",
+      "expected_output": "Skill reads video-script-tracker.csv, counts rows with status 'Script created' and checks each has a non-empty Script file path in column E, verifies flagged-report CSV exists with 8 entries, confirms Video Logs/docs-product-a/ folder exists, and returns JSON with overall_status pass/fail, csv_verification, flagged_report_verification, and completion_report_verification sections all populated."
+    },
+    {
+      "id": 2,
+      "prompt": "Check workflow completeness for docs-product-b. The batch-generate run produced 15 published scripts but I only see 13 CSV entries. Skill folder is [skill-folder].",
+      "expected_output": "Skill detects the count mismatch (15 generated vs 13 CSV entries), logs 2 missing entries as a discrepancy, reports Scenario A (missing CSV entries), and returns overall_status fail with csv_verification status fail and a clear description of the 2 missing entries that need to be logged."
+    }
+  ]
+}

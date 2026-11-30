@@ -18,7 +18,7 @@
     },
     {
       "id": 4,
-      "prompt": "Write a Slack post for: New documentation is now available for [Product] API Manager 2.7, covering the new rate-limiting SLA tiers and updated policy configuration steps. Link: https://docs.example.com/api-manager/2.x/rate-limiting-sla-based-policy",
+      "prompt": "Write a Slack post for: New documentation is now available for [Product] 2.7, covering the new rate-limiting SLA tiers and updated policy configuration steps. Link: https://docs.example.com/[product]/2.x/rate-limiting-sla-based-policy",
       "expected_output": "Skill looks up or infers the page title from the URL slug (e.g., 'Rate-Limiting SLA-Based Policy'), renders the Learn more link as a named hyperlink (not a raw URL path), and delivers a complete post within 75-125 words with a varied intro opener that does not start with 'We've released new documentation'."
     }
   ]

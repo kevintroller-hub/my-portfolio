@@ -1,0 +1,15 @@
+{
+  "skill_name": "script-writer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write a video script for [github-folder]/docs-product-a/modules/ROOT/pages/deploy-to-cloud.adoc. Repository is docs-product-a. Skill folder is [skill-folder].",
+      "expected_output": "Agent reads the .adoc file and all 5 reference files from the references/ folder, generates a script in the 3-column table format (Section | Voice over | Action on screen), saves it as deploy-to-cloud-video-script.md to Video Scripts/docs-product-a/, and returns the full local file path. Voice over word count is between 300-400. Outro row contains exactly 'Thank you for watching and see you in the next video.' No Google Docs interaction."
+    },
+    {
+      "id": 2,
+      "prompt": "Write a video script for [github-folder]/docs-product-a/modules/ROOT/pages/architecture-overview.adoc. The file is a conceptual overview with 2 brief UI mentions.",
+      "expected_output": "Agent generates a script that covers the conceptual content with voiceover narration and screen annotations. Does not refuse due to limited UI steps. Saves the file to Video Scripts/docs-product-a/ with the correct naming convention and returns the file path."
+    }
+  ]
+}

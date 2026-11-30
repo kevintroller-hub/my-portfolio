@@ -1,0 +1,15 @@
+{
+  "skill_name": "csv-logger",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Log a new CSV entry. Repo: docs-product-a. adoc file: deploy-to-cloud.adoc. Video name: Deploy to [Cloud Platform]. Short description: Shows how to deploy an application to [Cloud Platform]. Script file path: [skill-folder]/Video Scripts/docs-product-a/deploy-to-cloud-video-script.md. Status: Script created. Skill folder: [skill-folder].",
+      "expected_output": "Agent appends one new row to Video Logs/docs-product-a/video-script-tracker.csv with all 7 columns populated: Docs repo folder, adoc file name, Video name, Short description, Script file path (local .md path), Status (Script created), Date logged (today's date in YYYY-MM-DD). Creates the CSV with header row if it does not exist. Returns confirmation with the full appended row."
+    },
+    {
+      "id": 2,
+      "prompt": "Log a CSV entry for deploy-to-cloud.adoc in docs-product-a. That file already has a row in video-script-tracker.csv with status 'Script created'. Script file path: [skill-folder]/Video Scripts/docs-product-a/deploy-to-cloud-video-script.md. Skill folder: [skill-folder].",
+      "expected_output": "Agent reads video-script-tracker.csv, detects an existing row for deploy-to-cloud.adoc with status 'Script created', does NOT append a duplicate row, and returns a warning: 'Duplicate entry detected — deploy-to-cloud.adoc already logged with status Script created. Row not written.' CSV file remains unchanged."
+    }
+  ]
+}

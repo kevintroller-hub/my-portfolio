@@ -29,3 +29,7 @@ The skill itself lives in [`create-video-script/`](create-video-script/):
 | `Video Assets/` | Working copies of the templates and prompt |
 | `Video Scripts/` | Example output script |
 | `evals/evals.json` | Test prompts for the skill |
+
+## Related skills
+
+- [video-script-pipeline](../video-script-pipeline/) does the same work in bulk, across whole documentation repositories.

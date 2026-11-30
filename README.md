@@ -15,6 +15,7 @@ Every skill lives in its own folder with a `SKILL.md` (the instructions the agen
 | [create-release-notes](create-release-notes/) | Drafts AsciiDoc release notes from work items, docs PRs, or engineering notes. Sorts items into What's New and Fixed Issues and applies approved writing patterns. |
 | [create-faq](create-faq/) | Creates, converts, updates, or extracts FAQ topics in Antora AsciiDoc, as a standalone page or an embedded FAQ section. |
 | [create-video-script](create-video-script/) | Turns a single AsciiDoc page into a three-column video script (narration, visuals, notes) after checking that the topic suits video. |
+| [video-script-pipeline](video-script-pipeline/) | A multi-agent Claude Code pipeline that scans whole docs repos, finds pages that suit video, and writes, reviews, and logs a script for each one. |
 | [create-comms](create-comms/) | Drafts a ready-to-post Slack announcement for a documentation release, within 75–125 words. Includes a Slackbot version. |
 | [draft-doc-from-issue](draft-doc-from-issue/) | Takes a GitHub issue that requests a doc change all the way to an open pull request, with every detail traced to its source. |
 | [process-rn-intake](process-rn-intake/) | Turns a release notes intake request into a docs pull request, a work item update, and a review request. |

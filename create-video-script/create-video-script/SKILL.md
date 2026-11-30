@@ -141,7 +141,7 @@ Create a Google Doc using the `mcp__plugin_google_google__docs_create` tool.
 
 Examples:
 - `[your team] - [Product Admin Console] - deploy-application Video Script`
-- `[your team] - [API Manager] - create-api-proxy Video Script`
+- `[your team] - [Product] - create-api-proxy Video Script`
 
 Derive the product name from the `.adoc` file's topic or repository context.
 Use the `.adoc` filename (without the `.adoc` extension) as the topic slug.

@@ -1,0 +1,15 @@
+{
+  "skill_name": "batch-generate",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Run all four phases for these VIDEO_NEEDED files in docs-product-a: [deploy-app.adoc, configure-load-balancer.adoc, set-up-vpn.adoc, manage-properties.adoc, deploy-to-runtime.adoc, create-alert.adoc]. Skill folder is at [skill-folder].",
+      "expected_output": "Skill batches files into groups of 4-8, runs script-writer agents in parallel (Phase A), then peer-reviewer agents in parallel (Phase B), then logs all entries with local script file paths to video-script-tracker.csv (Phase C). Returns JSON with scripts_generated, scripts_reviewed, and csv_entries_logged counts all matching. No Google Docs publishing step."
+    },
+    {
+      "id": 2,
+      "prompt": "Process phase write only for [api-proxy.adoc, client-credentials.adoc] in docs-product-b. Skill folder is [skill-folder].",
+      "expected_output": "Skill runs only Phase A (script generation), saves .md files to Video Scripts/docs-product-b/, returns JSON with phase set to write and scripts_generated count equal to 2. Does not run peer review, publishing, or CSV logging."
+    }
+  ]
+}

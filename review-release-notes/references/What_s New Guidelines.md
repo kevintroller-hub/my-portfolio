@@ -11,7 +11,7 @@
 * You can now use multiple identity providers with Access Management.
 +
 For more information about multiple IdP support,
-see xref:api-manager::configure-multiple-credential-providers.adoc[].
+see xref:[component]::configure-multiple-credential-providers.adoc[].
 * <Change2>
 ```
 
@@ -58,7 +58,7 @@ Because new features have varying levels of impact and complexity, the descripti
 
 Examples:
 
-- You can now secure and govern the following types of HTTP and HTTPS endpoints using API Manager:
+- You can now secure and govern the following types of HTTP and HTTPS endpoints using [Product]:
   - Receive from partners
   - Source at host
 

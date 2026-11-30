@@ -97,7 +97,7 @@ Verify each item follows the appropriate pattern:
 - `<product> now includes improved <object of improvement> to|for <improvement result>.`
 
 **Examples:**
-- "You can now secure HTTP and HTTPS endpoints using API Manager"
+- "You can now secure HTTP and HTTPS endpoints using [Product]"
 - "Virtual Private Clouds can now attach to your AWS Transit Gateways"
 - "[Product] now supports authentication with OAuth 2.0 Client Credentials"
 
