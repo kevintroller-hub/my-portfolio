@@ -1,0 +1,20 @@
+{
+  "version": "1.0",
+  "description": "Canonical color per category — no two categories share a color. Source of truth for all generated charts.",
+  "colors": {
+    "Alojamiento y Viajes":        "#3a0ca3",
+    "Café, Bares y Rest.":         "#f72585",
+    "Compras Online":              "#7209b7",
+    "Cuotas":                      "#2a9d8f",
+    "Delivery":                    "#ff9770",
+    "Entretenimiento":             "#f8961e",
+    "Farmacia":                    "#90be6d",
+    "Gimnasio":                    "#277da1",
+    "Otros":                       "#adb5bd",
+    "Ropa y Shopping":             "#e9c46a",
+    "Seguros":                     "#264653",
+    "Streaming y Suscripciones":   "#f9c74f",
+    "Supermercado":                "#43aa8b",
+    "Transporte":                  "#4361ee"
+  }
+}

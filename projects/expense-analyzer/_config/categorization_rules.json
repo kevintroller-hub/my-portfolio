@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "description": "Keyword matching rules for transaction categorization. Rules are evaluated in order; first match wins. Matching is case-insensitive.",
+  "rules": [
+    {
+      "comment": "Major supermarket chains",
+      "match_contains": ["carrefour", "coto", "jumbo", "disco", "walmart", "hipermercado", "supermercado"],
+      "assign_category": "Supermercado"
+    },
+    {
+      "comment": "Delivery platforms",
+      "match_contains": ["pedidos ya", "rappi", "uber eats", "ifood", "glovo"],
+      "assign_category": "Delivery"
+    },
+    {
+      "comment": "Streaming and digital subscriptions",
+      "match_contains": ["netflix", "spotify", "hbo", "disney", "apple tv", "amazon prime", "paramount", "star+", "mubi"],
+      "assign_category": "Streaming y Suscripciones"
+    },
+    {
+      "comment": "Ride-hailing and tolls",
+      "match_contains": ["uber * trip", "uber*trip", "cabify", "99pop", "autopista", "telepeaje"],
+      "assign_category": "Transporte"
+    },
+    {
+      "comment": "Airlines and hotels",
+      "match_contains": ["latam", "aerolin", "flybondi", "hotel", "airbnb", "booking"],
+      "assign_category": "Alojamiento y Viajes"
+    },
+    {
+      "comment": "Pharmacy chains",
+      "match_contains": ["farmacity", "farmacia", "drogaria", "drogueria"],
+      "assign_category": "Farmacia"
+    },
+    {
+      "comment": "Gym and fitness",
+      "match_contains": ["megatlon", "gym", "gimnasio", "fitness", "academia", "sportclub"],
+      "assign_category": "Gimnasio"
+    },
+    {
+      "comment": "Insurance",
+      "match_contains": ["seguro", "sancor", "osde", "swiss medical", "liberty", "zurich"],
+      "assign_category": "Seguros"
+    },
+    {
+      "comment": "Online marketplaces",
+      "match_contains": ["mercado libre", "mercadolivre", "amazon.com", "amzn"],
+      "assign_category": "Compras Online"
+    },
+    {
+      "comment": "Clothing and retail",
+      "match_contains": ["zara", "h&m", "adidas", "nike", "uniqlo", "decathlon"],
+      "assign_category": "Ropa y Shopping"
+    },
+    {
+      "comment": "Entertainment events",
+      "match_contains": ["fever", "cinemark", "cinepolis", "teatro", "ticketek"],
+      "assign_category": "Entretenimiento"
+    },
+    {
+      "comment": "Installment payments (cuotas)",
+      "match_contains": ["cuota", "c.0", "c.1", "c.2", "c.3", "c.4", "c.5", "c.6"],
+      "assign_category": "Cuotas"
+    }
+  ],
+  "manual_overrides": {
+    "comment": "Exact description matches that always map to a fixed category, regardless of other rules.",
+    "overrides": {}
+  }
+}

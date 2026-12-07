@@ -1,0 +1,31 @@
+# ── Personal data — NEVER commit these ──────────────────────────────────────
+# Real year folders with actual financial data
+2026/
+2027/
+2028/
+2029/
+2030/
+
+# Real statement files
+*.pdf
+*.xlsx
+*.xls
+*.csv
+
+# Any data JSON outside of demo/
+**/Data/*.json
+visa_data.json
+amex_data.json
+comparativo_data.json
+pipeline_state.json
+
+# ── System files ─────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# ── Temporary / working files ─────────────────────────────────────────────────
+/tmp/
+*.tmp
+*.bak

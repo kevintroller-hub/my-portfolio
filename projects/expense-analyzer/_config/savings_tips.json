@@ -1,0 +1,42 @@
+{
+  "version": "1.0",
+  "description": "Recommendation texts and estimated savings percentages per category. Shown in monthly and annual analysis HTML files.",
+  "tips": {
+    "Alojamiento y Viajes": {
+      "text": "Booking in advance or using flexible dates can reduce this by <em>20–30%</em>.",
+      "savings_pct": 0.25
+    },
+    "Compras Online": {
+      "text": "Waiting for sales or consolidating orders can lower this spend by <em>~15%</em>.",
+      "savings_pct": 0.15
+    },
+    "Supermercado": {
+      "text": "Choosing store brands and shopping with a list can save up to <em>10%</em>.",
+      "savings_pct": 0.10
+    },
+    "Café, Bares y Rest.": {
+      "text": "Cooking at home two more times per week can represent a saving of <em>~20%</em>.",
+      "savings_pct": 0.20
+    },
+    "Transporte": {
+      "text": "Combining trips or using public transit occasionally can reduce this by <em>~15%</em>.",
+      "savings_pct": 0.15
+    },
+    "Ropa y Shopping": {
+      "text": "Setting a monthly budget can help reduce impulse purchases by <em>~20%</em>.",
+      "savings_pct": 0.20
+    },
+    "Streaming y Suscripciones": {
+      "text": "Review which subscriptions you actually use. Canceling 1–2 can free up <em>$20–40/month</em>.",
+      "savings_pct": 0.30
+    },
+    "Delivery": {
+      "text": "Reducing to twice a week can lower this category by <em>~30%</em>.",
+      "savings_pct": 0.30
+    },
+    "Entretenimiento": {
+      "text": "Planning activities in advance tends to reduce this spend by <em>~15%</em>.",
+      "savings_pct": 0.15
+    }
+  }
+}

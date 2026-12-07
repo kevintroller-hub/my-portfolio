@@ -1,0 +1,87 @@
+{
+  "_note": "Sample data with fictional transactions. Used to generate demo HTML files. All amounts, merchants, and dates are made up.",
+  "year": 2027,
+  "card": "VISA",
+  "months": {
+    "Enero": {
+      "transactions": [
+        { "date": "2027-01-03", "desc": "CARREFOUR PALERMO",           "ars": 32400.00, "usd": 32.40, "cat": "Supermercado" },
+        { "date": "2027-01-05", "desc": "NETFLIX.COM",                 "ars":  8200.00, "usd":  8.20, "cat": "Streaming y Suscripciones" },
+        { "date": "2027-01-07", "desc": "UBER * TRIP",                 "ars":  4800.00, "usd":  4.80, "cat": "Transporte" },
+        { "date": "2027-01-09", "desc": "LA PIZZERIA DEL SOL",         "ars": 18600.00, "usd": 18.60, "cat": "Café, Bares y Rest." },
+        { "date": "2027-01-10", "desc": "MERCADO LIBRE COMPRA",        "ars": 85000.00, "usd": 85.00, "cat": "Compras Online" },
+        { "date": "2027-01-12", "desc": "SPOTIFY",                     "ars":  5400.00, "usd":  5.40, "cat": "Streaming y Suscripciones" },
+        { "date": "2027-01-14", "desc": "FARMACITY CABILDO",           "ars": 12300.00, "usd": 12.30, "cat": "Farmacia" },
+        { "date": "2027-01-15", "desc": "UBER * TRIP",                 "ars":  5100.00, "usd":  5.10, "cat": "Transporte" },
+        { "date": "2027-01-17", "desc": "JUMBO NORDELTA",              "ars": 41200.00, "usd": 41.20, "cat": "Supermercado" },
+        { "date": "2027-01-18", "desc": "RAPPI PEDIDO",                "ars": 22000.00, "usd": 22.00, "cat": "Delivery" },
+        { "date": "2027-01-19", "desc": "DISNEY+",                     "ars":  7800.00, "usd":  7.80, "cat": "Streaming y Suscripciones" },
+        { "date": "2027-01-20", "desc": "BAR EL CANTON",               "ars": 14500.00, "usd": 14.50, "cat": "Café, Bares y Rest." },
+        { "date": "2027-01-21", "desc": "MEGATLON MENSUALIDAD",        "ars": 28000.00, "usd": 28.00, "cat": "Gimnasio" },
+        { "date": "2027-01-23", "desc": "AMAZON.COM COMPRA",           "ars": 62000.00, "usd": 62.00, "cat": "Compras Online" },
+        { "date": "2027-01-24", "desc": "UBER * TRIP",                 "ars":  3900.00, "usd":  3.90, "cat": "Transporte" },
+        { "date": "2027-01-25", "desc": "ZARA PALERMO",                "ars": 54000.00, "usd": 54.00, "cat": "Ropa y Shopping" },
+        { "date": "2027-01-26", "desc": "COTO SANTA FE",               "ars": 28700.00, "usd": 28.70, "cat": "Supermercado" },
+        { "date": "2027-01-28", "desc": "OSDE SEGURO MEDICO",          "ars": 95000.00, "usd": 95.00, "cat": "Seguros" },
+        { "date": "2027-01-29", "desc": "FEVER EVENTO",                "ars": 38000.00, "usd": 38.00, "cat": "Entretenimiento" },
+        { "date": "2027-01-30", "desc": "COMPRA EXTERIOR EUR 42.00",   "ars": 65000.00, "usd": 65.00, "cat": "Alojamiento y Viajes" },
+        { "date": "2027-01-31", "desc": "PEDIDOS YA CENA",             "ars": 19500.00, "usd": 19.50, "cat": "Delivery" }
+      ],
+      "totals_by_cat": {
+        "Supermercado":              { "usd": 102.30, "ars": 102300.0, "count": 3 },
+        "Streaming y Suscripciones": { "usd":  21.40, "ars":  21400.0, "count": 3 },
+        "Transporte":                { "usd":  13.80, "ars":  13800.0, "count": 3 },
+        "Café, Bares y Rest.":       { "usd":  33.10, "ars":  33100.0, "count": 2 },
+        "Compras Online":            { "usd": 147.00, "ars": 147000.0, "count": 2 },
+        "Farmacia":                  { "usd":  12.30, "ars":  12300.0, "count": 1 },
+        "Delivery":                  { "usd":  41.50, "ars":  41500.0, "count": 2 },
+        "Gimnasio":                  { "usd":  28.00, "ars":  28000.0, "count": 1 },
+        "Ropa y Shopping":           { "usd":  54.00, "ars":  54000.0, "count": 1 },
+        "Seguros":                   { "usd":  95.00, "ars":  95000.0, "count": 1 },
+        "Entretenimiento":           { "usd":  38.00, "ars":  38000.0, "count": 1 },
+        "Alojamiento y Viajes":      { "usd":  65.00, "ars":  65000.0, "count": 1 }
+      },
+      "total_usd": 651.40,
+      "total_ars": 651400.0
+    },
+    "Agosto": {
+      "transactions": [
+        { "date": "2027-08-02", "desc": "HOTEL BARILOCHE 3N",          "ars": 420000.00, "usd": 420.00, "cat": "Alojamiento y Viajes" },
+        { "date": "2027-08-02", "desc": "LATAM VUELOS",                "ars": 180000.00, "usd": 180.00, "cat": "Alojamiento y Viajes" },
+        { "date": "2027-08-04", "desc": "CARREFOUR PALERMO",           "ars":  38200.00, "usd":  38.20, "cat": "Supermercado" },
+        { "date": "2027-08-05", "desc": "RAPPI PEDIDO",                "ars":  24000.00, "usd":  24.00, "cat": "Delivery" },
+        { "date": "2027-08-06", "desc": "NETFLIX.COM",                 "ars":   8200.00, "usd":   8.20, "cat": "Streaming y Suscripciones" },
+        { "date": "2027-08-07", "desc": "UBER * TRIP",                 "ars":   6200.00, "usd":   6.20, "cat": "Transporte" },
+        { "date": "2027-08-09", "desc": "RESTAURANTE VISTA AL RIO",    "ars":  52000.00, "usd":  52.00, "cat": "Café, Bares y Rest." },
+        { "date": "2027-08-11", "desc": "MERCADO LIBRE COMPRA",        "ars":  38000.00, "usd":  38.00, "cat": "Compras Online" },
+        { "date": "2027-08-13", "desc": "SPOTIFY",                     "ars":   5400.00, "usd":   5.40, "cat": "Streaming y Suscripciones" },
+        { "date": "2027-08-15", "desc": "FARMACITY CABILDO",           "ars":   8900.00, "usd":   8.90, "cat": "Farmacia" },
+        { "date": "2027-08-16", "desc": "MEGATLON MENSUALIDAD",        "ars":  28000.00, "usd":  28.00, "cat": "Gimnasio" },
+        { "date": "2027-08-18", "desc": "ZARA ALTO PALERMO",           "ars":  72000.00, "usd":  72.00, "cat": "Ropa y Shopping" },
+        { "date": "2027-08-19", "desc": "UBER * TRIP",                 "ars":   5500.00, "usd":   5.50, "cat": "Transporte" },
+        { "date": "2027-08-20", "desc": "OSDE SEGURO MEDICO",          "ars":  95000.00, "usd":  95.00, "cat": "Seguros" },
+        { "date": "2027-08-22", "desc": "COTO SANTA FE",               "ars":  31400.00, "usd":  31.40, "cat": "Supermercado" },
+        { "date": "2027-08-24", "desc": "PEDIDOS YA ALMUERZO",         "ars":  18000.00, "usd":  18.00, "cat": "Delivery" },
+        { "date": "2027-08-25", "desc": "AMAZON.COM COMPRA",           "ars":  48000.00, "usd":  48.00, "cat": "Compras Online" },
+        { "date": "2027-08-27", "desc": "BAR MUSEO MALBA",             "ars":  16200.00, "usd":  16.20, "cat": "Café, Bares y Rest." },
+        { "date": "2027-08-29", "desc": "HBO MAX",                     "ars":   9100.00, "usd":   9.10, "cat": "Streaming y Suscripciones" },
+        { "date": "2027-08-30", "desc": "DISNEY+",                     "ars":   7800.00, "usd":   7.80, "cat": "Streaming y Suscripciones" }
+      ],
+      "totals_by_cat": {
+        "Alojamiento y Viajes":      { "usd": 600.00, "ars": 600000.0, "count": 2 },
+        "Supermercado":              { "usd":  69.60, "ars":  69600.0, "count": 2 },
+        "Delivery":                  { "usd":  42.00, "ars":  42000.0, "count": 2 },
+        "Streaming y Suscripciones": { "usd":  30.50, "ars":  30500.0, "count": 4 },
+        "Transporte":                { "usd":  11.70, "ars":  11700.0, "count": 2 },
+        "Café, Bares y Rest.":       { "usd":  68.20, "ars":  68200.0, "count": 2 },
+        "Compras Online":            { "usd":  86.00, "ars":  86000.0, "count": 2 },
+        "Farmacia":                  { "usd":   8.90, "ars":   8900.0, "count": 1 },
+        "Gimnasio":                  { "usd":  28.00, "ars":  28000.0, "count": 1 },
+        "Ropa y Shopping":           { "usd":  72.00, "ars":  72000.0, "count": 1 },
+        "Seguros":                   { "usd":  95.00, "ars":  95000.0, "count": 1 }
+      },
+      "total_usd": 1111.90,
+      "total_ars": 1111900.0
+    }
+  }
+}

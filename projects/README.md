@@ -9,3 +9,4 @@ Larger automations that go beyond a single skill: multi-agent pipelines and work
 | Project | Summary | Built with |
 | --- | --- | --- |
 | [video-script-pipeline](video-script-pipeline/) | Scans whole docs repos, finds the pages that suit video, and writes, reviews, and logs a video script for each one, in parallel. | Claude Code, 10 agents |
+| [expense-analyzer](expense-analyzer/) | Parses VISA/AMEX statements, categorizes transactions, and generates interactive HTML dashboards with monthly evolution charts, savings tips, and a year-over-year annual report. | Python, Claude Code, Chart.js |

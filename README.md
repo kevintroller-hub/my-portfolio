@@ -25,6 +25,7 @@ See the [skills index](skills/) for a summary of each skill.
 | Project | Summary |
 | --- | --- |
 | [video-script-pipeline](projects/video-script-pipeline/) | A multi-agent Claude Code pipeline that scans whole docs repos, finds pages that suit video, and writes, reviews, and logs a script for each one. |
+| [expense-analyzer](projects/expense-analyzer/) | Automates monthly credit card statement analysis: parses transactions, categorizes spend, and generates interactive HTML dashboards with charts, savings tips, and a year-over-year comparativo. |
 
 See the [projects index](projects/) for details.
 
@@ -33,11 +34,13 @@ See the [projects index](projects/) for details.
 ## Repository structure
 
 ```
-├── README.md          ← you are here (portfolio home)
-├── skills/            ← AI agent skills, one folder per skill
-│   └── README.md      ← skills index
-└── projects/          ← automation projects, one folder per project
-    └── README.md      ← projects index
+├── README.md                    ← you are here (portfolio home)
+├── skills/                      ← AI agent skills, one folder per skill
+│   └── README.md                ← skills index
+└── projects/                    ← automation projects, one folder per project
+    ├── README.md                ← projects index
+    ├── video-script-pipeline/   ← multi-agent video script pipeline
+    └── expense-analyzer/        ← monthly expense dashboard automation
 ```
 
 ## Contact
