@@ -1,10 +1,10 @@
 # video-script-pipeline
 
-> Back to the [skills index](../README.md)
+> Back to the [projects index](../README.md) · [portfolio home](../../README.md)
 
 A multi-agent Claude Code pipeline that scans whole documentation repositories, finds the pages that would work well as videos, and writes, reviews, and logs a video script for each one.
 
-Where [create-video-script](../create-video-script/) writes one script for one page, this pipeline does the same work in bulk, across one, several, or all of your `docs-*` repositories.
+Where the [create-video-script](../../skills/create-video-script/) skill writes one script for one page, this pipeline does the same work in bulk, across one, several, or all of your `docs-*` repositories.
 
 ## What it does
 

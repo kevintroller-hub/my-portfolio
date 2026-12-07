@@ -32,4 +32,4 @@ The skill itself lives in [`create-video-script/`](create-video-script/):
 
 ## Related skills
 
-- [video-script-pipeline](../video-script-pipeline/) does the same work in bulk, across whole documentation repositories.
+- The [video-script-pipeline](../../projects/video-script-pipeline/) project does the same work in bulk, across whole documentation repositories.

@@ -1,0 +1,11 @@
+# Automation projects
+
+> Back to the [portfolio home](../README.md)
+
+Larger automations that go beyond a single skill: multi-agent pipelines and workflows that run across whole documentation repositories. Each project has its own folder with a `README.md` that explains how it works and how to run it.
+
+## Projects index
+
+| Project | Summary | Built with |
+| --- | --- | --- |
+| [video-script-pipeline](video-script-pipeline/) | Scans whole docs repos, finds the pages that suit video, and writes, reviews, and logs a video script for each one, in parallel. | Claude Code, 10 agents |

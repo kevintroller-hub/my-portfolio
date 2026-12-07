@@ -5,14 +5,14 @@
 # Not published (personal, licensed, or internal content)
 *.pdf
 *.woff2
-doc-drift/
-docs-ui-mockup/antora-ui/
-check-resume-role/Workflow/
+skills/doc-drift/
+skills/docs-ui-mockup/antora-ui/
+skills/check-resume-role/Workflow/
 **/Reports/
-check-resume-role/Roles/
+skills/check-resume-role/Roles/
 **/sprint-doc-tracker-workspace/
 
 # video-script-pipeline: generated outputs stay local
-video-script-pipeline/Video Scripts/*/
-video-script-pipeline/Video Logs/*/
-video-script-pipeline/.config
+projects/video-script-pipeline/Video Scripts/*/
+projects/video-script-pipeline/Video Logs/*/
+projects/video-script-pipeline/.config
