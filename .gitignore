@@ -4,6 +4,7 @@
 
 # Not published (personal, licensed, or internal content)
 *.pdf
+!cases/**/*.pdf
 *.woff2
 skills/doc-drift/
 skills/docs-ui-mockup/antora-ui/

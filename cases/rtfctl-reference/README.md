@@ -8,7 +8,6 @@ A command reference that follows the job. A developer can look up an `rtfctl` co
 
 - [RTFCTL Reference](https://docs.mulesoft.com/runtime-fabric/latest/rtfctl-reference)
 
-Before screenshots: add here.
 
 ## What this shows
 

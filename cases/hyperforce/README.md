@@ -16,7 +16,6 @@ The same table is included on:
 - [Anypoint Platform Control Planes Overview](https://docs.mulesoft.com/control-planes/)
 - [MuleSoft Government Cloud Plus](https://docs.mulesoft.com/govcloud-plus/)
 
-Screenshots: add here.
 
 ## What this shows
 

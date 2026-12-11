@@ -10,7 +10,6 @@ Published on the latest HTTP Connector docs.
 
 - [Troubleshooting HTTP Connector](https://docs.mulesoft.com/http-connector/latest/http-troubleshooting)
 
-Before screenshots: add here.
 
 ## What this shows
 

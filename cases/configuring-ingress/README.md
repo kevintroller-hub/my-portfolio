@@ -12,6 +12,17 @@ I restructured the ingress configuration docs for Anypoint Runtime Fabric so a r
 - [Configuring Ingress Resource Template in Runtime Fabric](https://docs.mulesoft.com/runtime-fabric/latest/custom-ingress-configuration)
 - [Configuring Ingress Endpoints for a Mule Application in Runtime Fabric](https://docs.mulesoft.com/runtime-fabric/latest/configure-ingress-endpoints)
 
+### Before versions
+
+PDF copies of the four pages as they were published before the change:
+
+| Page | Before (PDF) |
+| --- | --- |
+| Configuring Ingress in Runtime Fabric | [before-configuring-ingress-overview.pdf](before-pdfs/before-configuring-ingress-overview.pdf) |
+| Configuring Ingress with HTTP Route Template Custom Resource In Runtime Fabric | [before-http-route-template.pdf](before-pdfs/before-http-route-template.pdf) |
+| Configuring Ingress Resource Template in Runtime Fabric | [before-ingress-resource-template.pdf](before-pdfs/before-ingress-resource-template.pdf) |
+| Configuring Ingress Endpoints for Mule App Deployment | [before-ingress-endpoints.pdf](before-pdfs/before-ingress-endpoints.pdf) |
+
 ## What this shows
 
 **Information architecture.** I turned four overlapping pages into one configuration path: navigation labels match the page titles, both template pages use the same sections, and the deployment step comes last.
