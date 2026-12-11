@@ -17,6 +17,7 @@ Every skill lives in its own folder with a `SKILL.md` (the instructions the agen
 | [create-release-notes](create-release-notes/) | Drafts AsciiDoc release notes from work items, docs PRs, or engineering notes. Sorts items into What's New and Fixed Issues and applies approved writing patterns. |
 | [create-faq](create-faq/) | Creates, converts, updates, or extracts FAQ topics in Antora AsciiDoc, as a standalone page or an embedded FAQ section. |
 | [create-video-script](create-video-script/) | Turns a single AsciiDoc page into a three-column video script (narration, visuals, notes) after checking that the topic suits video. |
+| [create-integration-diagram](create-integration-diagram/) | Drafts an integration architecture diagram as Graphviz DOT for OmniGraffle, with a consistent shape, color, and layer for every component. |
 | [create-comms](create-comms/) | Drafts a ready-to-post Slack announcement for a documentation release, within 75–125 words. Includes a Slackbot version. |
 | [draft-doc-from-issue](draft-doc-from-issue/) | Takes a GitHub issue that requests a doc change all the way to an open pull request, with every detail traced to its source. |
 | [process-rn-intake](process-rn-intake/) | Turns a release notes intake request into a docs pull request, a work item update, and a review request. |
@@ -44,6 +45,7 @@ Every skill lives in its own folder with a `SKILL.md` (the instructions the agen
 | --- | --- |
 | [run-monthly-tracker](run-monthly-tracker/) | Builds a monthly documentation work tracker from closed GitHub issues and their PRs, published as a Google Doc. |
 | [check-resume-role](check-resume-role/) | Compares a job description with a master resume and produces a skill gap analysis, a tailored resume, and a comparison dashboard. |
+| [create-portfolio-case](create-portfolio-case/) | Writes a recruiter-level portfolio case for a doc change, with the judgment in prose and stacked before-and-after outlines. |
 
 ## How to use a skill
 

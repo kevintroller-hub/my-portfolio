@@ -1,0 +1,25 @@
+{
+  "skill_name": "create-integration-diagram",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Draw a docs diagram for a cloud runtime environment. A developer in the control plane calls an integration application through a shared load balancer inside a virtual network. The app then calls an external orders API. I need DOT I can import into OmniGraffle.",
+      "expected_output": "One fenced dot block and a data-flow explanation after it. Experience contains Developer/integrator or the control-plane actor. The runtime plane is a dashed container around a dashed virtual network. Load balancer and integration application are blue rounded boxes (#EEF4FF fill, #58A1F8 stroke) with those names. The orders API is a green rounded box (#DCFDD0 fill, #34A853 stroke), labeled as a third-party or external API. Edges are solid #A8A8A8 and the external call is labeled API. Text is #000000. No extra products outside the named systems. Business Logic and Data are omitted or called out as unused. The DOT block has no prose inside it."
+    },
+    {
+      "id": 2,
+      "prompt": "Diagram this flow: A data platform publishes a customer profile change over Pub/Sub. An integration application on a cloud runtime receives it and writes the record to PostgreSQL with the Database connector. A marketing platform is not involved.",
+      "expected_output": "DOT shows the data platform, a blue integration application, and an orange PostgreSQL cylinder (#D4890E fill and stroke, shape=cylinder). The data platform edge is labeled Pub/Sub. The database edge is labeled Connector. The marketing platform does not appear. The explanation names the layers the flow crosses and states that Experience is unused if no actor is drawn. Arrows and containers use #A8A8A8. The integration application keeps its product label."
+    },
+    {
+      "id": 3,
+      "prompt": "Make an integration architecture diagram.",
+      "expected_output": "The skill asks what systems and flow the diagram must show, and does not invent a full-platform diagram. No DOT block of unnamed products."
+    },
+    {
+      "id": 4,
+      "prompt": "Show an integration application streaming orders to a third-party warehouse API, and a nightly batch from that same app into a data lake. Secondary path only for the batch.",
+      "expected_output": "The stream edge is solid #A8A8A8 and labeled Stream. The batch edge is dashed #A8A8A8 and labeled Batch. The warehouse API is green. The data lake is an orange cylinder. After the data-flow explanation, one sentence tells the writer to add the kit Stream arcs and the Batch cylinder mark in OmniGraffle. The word Multicast is not misspelled as Mulicast. Both edges name a protocol or flow type rather than leaving the line blank."
+    }
+  ]
+}

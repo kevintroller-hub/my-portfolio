@@ -1,0 +1,25 @@
+{
+  "skill_name": "create-portfolio-case",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write a portfolio case for an API gateway routing restructure. Four pages. An administrator applies a routing template on the cluster. A developer selects the host and path at deploy time. The newer template page listed the endpoint step before the TLS secret. Navigation labels did not match the page titles. No support-ticket numbers. Status: in review, 10 December 2026. Save it as a markdown case. Use stacked before-and-after skeletons, not a table.",
+      "expected_output": "A markdown case with Published pages, What this shows, Situation, Constraints, Decisions, and Result. Situation names the administrator and the developer. Result says the outcome is structural and does not invent a ticket or traffic number. Before and After are separate text trees, Before first, for navigation and the pages. A shared section shape appears at the end. No product-specific class names or CLI tool versions. Page titles inside the trees are quoted, not rewritten."
+    },
+    {
+      "id": 2,
+      "prompt": "Turn this doc change into a portfolio case and paste the full AsciiDoc of both versions so a recruiter can read the real pages. Also say the restructure cut support tickets by 40 percent. I do not have the ticket data.",
+      "expected_output": "The case does not include AsciiDoc or page source. It points to published URLs or leaves room for screenshots the user adds. It refuses the 40 percent claim and states that no ticket number was supplied. The result is described as structural."
+    },
+    {
+      "id": 3,
+      "prompt": "Create a portfolio case for my documentation work.",
+      "expected_output": "The skill asks for the pages, the before and after outlines, and the decisions. It does not invent a restructure, a product story, or outlines."
+    },
+    {
+      "id": 4,
+      "prompt": "Portfolio case for one troubleshooting page I rewrote. No second template, no navigation change, and I did not use an AI draft. The page gained a table of error symptoms and a short procedure. Here are the old H2s and the new H2s.",
+      "expected_output": "What this shows covers information architecture and complex technical content, and names troubleshooting plus a table. It omits the AI-augmented sentence. There is no shared-shape tree and no navigation tree. Before and After are stacked for that one page. Subsections stay out unless the user included them as the headings to show."
+    }
+  ]
+}
