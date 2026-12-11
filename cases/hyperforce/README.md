@@ -2,7 +2,7 @@
 
 > Back to the [documentation cases](../README.md) · [portfolio home](../../README.md)
 
-A reader can see which platform features run in which region, then follow a link to sign in, deploy, or open the public-sector control plane. The outlines below are the set. These notes are the judgment.
+I wrote this doc set from scratch: there were no Hyperforce pages before it. A reader can see which platform features run in which region, then follow a link to sign in, deploy, or open the public-sector control plane. The outlines below are the set. These notes are the judgment.
 
 ## Published pages
 
