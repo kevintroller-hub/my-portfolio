@@ -1,6 +1,6 @@
 # Kevin Troller — Technical Writing & Docs Automation Portfolio
 
-Hi, I'm **Kevin Troller**, a technical writer who builds AI-powered automation for documentation work. This portfolio collects the skills and automation projects I created during 2026, plus case studies of documentation I designed and wrote.
+Hi, I'm **Kevin Troller**, a technical writer and content engineer who builds AI-powered automation for documentation work. This portfolio collects the skills and automation projects I created during 2026, plus case studies of documentation I designed and wrote through my tech writing journey.
 
 ## What's here
 
