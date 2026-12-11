@@ -8,6 +8,7 @@ The full index, with what each case shows, the technologies it covers, and its d
 
 ## Cases in this folder
 
+- [Restructuring the CloudHub 2.0 API overview and reference](cloudhub-api/)
 - [Restructuring ingress configuration](configuring-ingress/)
 - [Hyperforce: structure and reusability](hyperforce/)
 - [Runtime Fabric navigation reorganization](rtf-toc-reorganization/)
