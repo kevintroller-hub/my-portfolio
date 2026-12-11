@@ -14,15 +14,42 @@ Hi, I'm **Kevin Troller**, a technical writer and content engineer who builds AI
 
 ## 📚 Documentation cases
 
-| Case | What it shows |
-| --- | --- |
-| [Restructuring ingress configuration](cases/configuring-ingress/) | Four overlapping pages turned into one configuration path, including an AI-assisted draft |
-| [Hyperforce: structure and reusability](cases/hyperforce/) | One feature table written once and reused across three pages |
-| [Runtime Fabric navigation reorganization](cases/rtf-toc-reorganization/) | A flat navigation reorganized by the reader's job: 18 root topics became 11 sections |
-| [RTFCTL command reference](cases/rtfctl-reference/) | A command reference ordered by the job, split from its task pages |
-| [Troubleshooting HTTP Connector](cases/troubleshoot-http/) | A troubleshooting page rebuilt to start from the failure |
+Case studies of documentation I designed and wrote. Each one explains my decisions: the reader and the task, the topic structure, the information architecture, the constraints, and how I used AI. Before-and-after outlines show the structure, and each case links to the published pages.
 
-See the [cases index](cases/) for more published pages and videos.
+| Case | What it shows | Technologies | Doc types |
+| --- | --- | --- | --- |
+| [Restructuring ingress configuration](cases/configuring-ingress/) | Four overlapping pages turned into one configuration path, with matching navigation labels and a shared section order. Includes an AI-assisted draft and the correction I made to it, plus PDFs of the before versions. | Kubernetes ingress, TLS secrets, Handlebars templates, cluster permissions | Configuration, troubleshooting, reference tables |
+| [Hyperforce: structure and reusability](cases/hyperforce/) | One feature-availability table written once and reused on three pages, each showing the slice that matches its reader's job. | Multi-region cloud control planes, runtime version compatibility, single-sourced AsciiDoc includes | Feature matrix, region reference, release notes |
+| [Runtime Fabric navigation reorganization](cases/rtf-toc-reorganization/) | A flat navigation reorganized around the life of a fabric and the life of an app: 18 root topics became 11 sections. Includes screenshots. | Kubernetes, Helm, Red Hat OpenShift, FIPS compliance, CLI tooling | Navigation for installation, configuration, troubleshooting, and reference |
+| [RTFCTL command reference](cases/rtfctl-reference/) | A command reference split from its task pages, ordered by the job, with index tables that match the command headings. | Command-line tool, Kubernetes, backup and restore, PEM and PKCS#12 truststores, heap and thread dumps | Command reference |
+| [Troubleshooting HTTP Connector](cases/troubleshoot-http/) | A troubleshooting page rebuilt to start from the failure, with one named section per fault and a consistent order inside each. | HTTP, TLS debugging, wire logging, OAuth 2.0 authorization code grant, XML configuration | Troubleshooting, configuration examples |
+
+### More published work
+
+Other pages I wrote or rewrote on the MuleSoft documentation site.
+
+| Page | What it covers | Technologies | Doc type |
+| --- | --- | --- | --- |
+| [Configure HTTP Listener Source](https://docs.mulesoft.com/http-connector/latest/http-listener-ref) | How an app receives HTTP requests, routes them to flows, and sends responses | HTTP/HTTPS, TLS keystores and truststores, chunked encoding, DataWeave, XML, Anypoint Studio | Reference |
+| [Configure Authentication for HTTP Requests](https://docs.mulesoft.com/http-connector/latest/http-request-ref) | Connection setup, headers, parameters, response validation, streaming, and retries for outbound requests | Basic, Digest, and NTLM authentication, two-way TLS, DNS load balancing, RFC 7230 | Configuration and reference |
+| [Troubleshooting HTTP Connector](https://docs.mulesoft.com/http-connector/latest/http-troubleshooting) | Diagnosing and fixing HTTP request and listener failures (see the [case](cases/troubleshoot-http/)) | Wire logging, TLS debugging, OAuth 2.0, HTTP encoding | Troubleshooting |
+| [Use Anypoint Code Builder to Configure HTTP Connector](https://docs.mulesoft.com/http-connector/latest/http-connector-config-acb) | Creating an integration project and configuring the listener, request, and security components in the IDE | VS Code–based IDE, Java, Apache Maven, XML | Procedure |
+| [Salesforce Hyperforce](https://docs.mulesoft.com/hyperforce/) | Which platform features are available, planned, or not planned in each regional cloud (see the [case](cases/hyperforce/)) | Multi-region cloud infrastructure, data residency, control planes | Overview and feature matrix |
+| [MuleSoft Government Cloud Plus](https://docs.mulesoft.com/govcloud-plus/) | The US public-sector control plane: supported features, runtimes, and deployment models | FIPS 140-3, IPsec VPN, AWS Transit Gateway, AWS PrivateLink | Overview |
+| [Installing Anypoint Platform Private Cloud Edition](https://docs.mulesoft.com/private-cloud/latest/install-workflow) | Installing or upgrading the self-hosted platform, from pre-install checks to the install command | Kubernetes, NFS and CSI storage, container registries, DNS, TLS certificates | Installation |
+| [Configure Horizontal Pod Autoscaling](https://docs.mulesoft.com/runtime-fabric/latest/configure-horizontal-autoscaling) | CPU-based autoscaling for apps: cluster setup, scaling policy, status checks, and troubleshooting | Kubernetes HPA, metrics server, Cluster Autoscaler, Helm, kubectl, Amazon EKS | Configuration |
+
+### Videos
+
+Video scripts I wrote, embedded in the Runtime Fabric docs.
+
+| Video | What it covers | Technologies |
+| --- | --- | --- |
+| [Deploy Mule Apps to Runtime Fabric](https://docs.mulesoft.com/runtime-fabric/latest/deploy-to-runtime-fabric#:~:text=Watch%20this%20video%20to%20see%20how%20to%20deploy%20a%20Mule%20application%20to%20Runtime%20Fabric%20using%20Runtime%20Manager) | Deploying an app to a Kubernetes-based runtime from the management console | Kubernetes, application deployment |
+| [Protect Mule App Properties](https://docs.mulesoft.com/runtime-fabric/latest/protect-app-properties) | Encrypting sensitive app property values so no user can read them after they're set | Secrets management, encryption |
+| [Review Mule App Versioning](https://docs.mulesoft.com/runtime-fabric/latest/app-versioning) | Viewing configuration history, updating a deployed app, and rolling back to an earlier version | Configuration versioning, rollback |
+
+Each case follows the same template, created with my [create-portfolio-case](skills/create-portfolio-case/) skill.
 
 ## 🧩 Skills
 
@@ -51,7 +78,6 @@ See the [projects index](projects/) for details.
 ```
 ├── README.md                    ← you are here (portfolio home)
 ├── cases/                       ← documentation case studies, one folder per case
-│   └── README.md                ← cases index and more published work
 ├── skills/                      ← AI agent skills, one folder per skill
 │   └── README.md                ← skills index
 └── projects/                    ← automation projects, one folder per project
