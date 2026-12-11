@@ -2,7 +2,7 @@
 
 > A personal finance automation system that turns raw credit card statements into interactive visual dashboards and provides savings recommendations.
 
-![Demo screenshot placeholder](docs/assets/demo-preview.gif)
+![Annual expense dashboard demo with fictional data: yearly totals, top spending categories with savings tips, and fixed versus variable spend charts](docs/assets/demo-preview.gif)
 
 ---
 
