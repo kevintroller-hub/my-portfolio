@@ -1,5 +1,7 @@
 # Kevin Troller — Technical Writing & Docs Automation Portfolio
 
+> **© 2026 Kevin Troller. All rights reserved.** The skills, projects, and case write-ups in this repository are my original work. You may view them, but you may not copy, modify, redistribute, or reuse them without my written permission. See [LICENSE](LICENSE).
+
 Hi, I'm **Kevin Troller**, a technical writer and content engineer who builds AI-powered automation for documentation work. This portfolio collects the skills and automation projects I created during 2026, plus case studies of documentation I designed and wrote through my tech writing journey.
 
 ## What's here
@@ -61,3 +63,7 @@ See the [projects index](projects/) for details.
 ## Contact
 
 Find me on GitHub at [@kevintroller-hub](https://github.com/kevintroller-hub).
+
+## Copyright
+
+© 2026 Kevin Troller. All rights reserved. See [LICENSE](LICENSE) for details. The published documentation pages, PDFs, and screenshots referenced in the [documentation cases](cases/) belong to their respective owners and are included only as examples of my work.
