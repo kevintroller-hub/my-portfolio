@@ -79,10 +79,10 @@ Each case follows the same template, created with my [create-portfolio-case](ski
 
 | Skill | What it automates | Time with the skill | Time by hand | Example |
 | --- | --- | --- | --- | --- |
-| [create-content-audit](skills/create-content-audit/) | A seven-phase audit of a whole docs repository | 10–15 minutes | About 48 hours | [Content audit report](skills/create-content-audit/examples/runtime-platform-content-audit.html) |
-| [audit-question-coverage](skills/audit-question-coverage/) | Measuring one page or section against real user and agent questions, across several sources | 3–5 minutes | 4–6 hours | [Coverage audit (demo)](skills/audit-question-coverage/examples/webhook-retries-question-coverage-audit-demo.html) |
+| [create-content-audit](skills/create-content-audit/) | A seven-phase audit of a whole docs repository | 10–15 minutes | About 48 hours | [Content audit report](https://kevintroller-hub.github.io/my-portfolio/skills/create-content-audit/examples/runtime-platform-content-audit.html) |
+| [audit-question-coverage](skills/audit-question-coverage/) | Measuring one page or section against real user and agent questions, across several sources | 3–5 minutes | 4–6 hours | [Coverage audit (demo)](https://kevintroller-hub.github.io/my-portfolio/skills/audit-question-coverage/examples/webhook-retries-question-coverage-audit-demo.html) |
 | [draft-doc-from-issue](skills/draft-doc-from-issue/) | Analyzing a doc request, finding existing content, and drafting the update | 3–7 minutes | — | — |
-| [create-video-script](skills/create-video-script/) | Turning one doc page into a video script | — | — | [Video script](skills/create-video-script/examples/alerts-in-management-console-video-script.md) |
+| [create-video-script](skills/create-video-script/) | Turning one doc page into a first-draft video script | 5 minutes | About 1 hour | [Video script](skills/create-video-script/examples/alerts-in-management-console-video-script.md) |
 
 See the [skills index](skills/) for a summary of each skill.
 
@@ -91,7 +91,7 @@ See the [skills index](skills/) for a summary of each skill.
 | Project | Summary | Impact | Example |
 | --- | --- | --- | --- |
 | [video-script-pipeline](projects/video-script-pipeline/) | A multi-agent Claude Code pipeline that scans whole docs repos, finds pages that suit video, and writes, reviews, and logs a script for each one. | **151 files** analyzed and **29 scripts** written in **25 minutes**, down from more than 3 weeks (**99% less time**) | [Generated script](projects/video-script-pipeline/examples/alerts-in-management-console-video-script.md) |
-| [expense-analyzer](projects/expense-analyzer/) | Automates monthly credit card statement analysis: parses transactions, categorizes spend, and generates interactive HTML dashboards with charts, savings tips, and a year-over-year comparativo. | Runs automatically every month, with no manual steps | [Demo dashboards](projects/expense-analyzer/#explore-the-demo) |
+| [expense-analyzer](projects/expense-analyzer/) | Automates monthly credit card statement analysis: parses transactions, categorizes spend, and generates interactive HTML dashboards with charts, savings tips, and a year-over-year comparativo. | Runs automatically every month, with no manual steps | [Live demo dashboard](https://kevintroller-hub.github.io/my-portfolio/projects/expense-analyzer/demo/Annual_2027_demo.html) |
 
 See the [projects index](projects/) for details.
 

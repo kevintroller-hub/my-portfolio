@@ -17,6 +17,10 @@ Turns a single AsciiDoc documentation page into a video script, written as a thr
 Create a video script for /path/to/your-file.adoc
 ```
 
+## Impact
+
+A first draft of a script takes **5 minutes**, compared with about **1 hour** by hand.
+
 ## Example output
 
 [Creating Alerts in Management Console](examples/alerts-in-management-console-video-script.md) shows the three-column format: an introduction, 11 numbered steps with narration and on-screen actions, and an outro. Product names are replaced with placeholders.

@@ -114,7 +114,11 @@ expense-analyzer/
 
 ## Explore the Demo
 
-The `demo/` folder contains sample files generated with fictional transaction data. Open `demo/Annual_2027_demo.html` in any browser to see the annual dashboard, or `demo/January_2027_demo.html` for a monthly analysis.
+The `demo/` folder contains sample files generated with fictional transaction data. Open them live in your browser:
+
+- [Annual dashboard (2027 demo)](https://kevintroller-hub.github.io/my-portfolio/projects/expense-analyzer/demo/Annual_2027_demo.html)
+- [January monthly analysis (demo)](https://kevintroller-hub.github.io/my-portfolio/projects/expense-analyzer/demo/January_2027_demo.html)
+- [August monthly analysis (demo)](https://kevintroller-hub.github.io/my-portfolio/projects/expense-analyzer/demo/August_2027_demo.html)
 
 ---
 

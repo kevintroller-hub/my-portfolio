@@ -23,7 +23,7 @@ An audit of one page or section takes **3–5 minutes**, compared with **4–6 h
 
 ## Example output
 
-[Webhook Retries question coverage audit (demo)](examples/webhook-retries-question-coverage-audit-demo.html) shows the report format: summary stats, a search box and coverage filters, terminology and vocabulary gaps, question patterns, agent readiness, questions grouped by page with Partial and Missing badges, a keywords line to paste, a full action list, and the sources searched. The product, questions, and sources are fictional. To view it, download the file and open it in a browser.
+[Webhook Retries question coverage audit (demo)](https://kevintroller-hub.github.io/my-portfolio/skills/audit-question-coverage/examples/webhook-retries-question-coverage-audit-demo.html) shows the report format: summary stats, a search box and coverage filters, terminology and vocabulary gaps, question patterns, agent readiness, questions grouped by page with Partial and Missing badges, a keywords line to paste, a full action list, and the sources searched. The product, questions, and sources are fictional.
 
 ## How to use
 

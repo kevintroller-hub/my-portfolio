@@ -29,7 +29,7 @@ An audit of a full documentation repository takes **10–15 minutes**, compared 
 
 ## Example output
 
-[Runtime Platform content audit](examples/runtime-platform-content-audit.html) is a full audit of an 86-page doc set. It covers all seven phases in tabs, with summary cards, findings tables, and 25 prioritized action items. Product names are replaced with placeholders. To view it, download the file and open it in a browser.
+[Runtime Platform content audit](https://kevintroller-hub.github.io/my-portfolio/skills/create-content-audit/examples/runtime-platform-content-audit.html) is a full audit of an 86-page doc set. It covers all seven phases in tabs, with summary cards, findings tables, and 25 prioritized action items. Product names are replaced with placeholders.
 
 ## How to use
 
