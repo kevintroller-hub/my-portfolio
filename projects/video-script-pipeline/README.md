@@ -19,7 +19,9 @@ Where the [create-video-script](../../skills/create-video-script/) skill writes 
 6. **Verifies the run** by checking that the number of scripts matches the tracker entries, and fixes any mismatch.
 7. **Saves a completion report** with execution time, results, and next steps.
 
-Running in parallel brings a 40-script run down from about 3–5 hours to about 30–40 minutes.
+## Impact
+
+In its first full run, the pipeline analyzed **151 files** and produced **29 complete scripts in 25 minutes**. The same work took **more than 3 weeks** by hand, a **99% reduction** in time. Every script follows the same centralized writing guidelines, because the peer-review agent checks each one against them.
 
 ## Script format
 
@@ -32,6 +34,10 @@ Every script uses the same three-column table so the video production team gets 
 | Outro | "Thank you for watching and see you in the next video." | Standard CX outro |
 
 Scripts run 300–400 words, in a conversational, second-person voice, and never include PII.
+
+## Example output
+
+[Creating Alerts in Management Console](examples/alerts-in-management-console-video-script.md) is a script the pipeline generated from a UI procedure, with an introduction, 11 numbered steps, and an outro. Product names are replaced with placeholders.
 
 ## How to use
 
@@ -69,6 +75,7 @@ Scripts run 300–400 words, in a conversational, second-person voice, and never
 | `.claude/agents/` | The 10 agent definitions |
 | `references/` | Video guidelines, script template, samples, writing guidelines, and script prompt |
 | `tests/` | Evals for each agent |
+| `examples/` | A sample script the pipeline generated |
 | `Video Scripts/` and `Video Logs/` | Empty output folders. Generated scripts and logs stay on your computer and aren't committed |
 
 ## Requirements

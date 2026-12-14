@@ -17,6 +17,10 @@ Use it before you rewrite, move, rename, or retitle docs.
 
 The scope can be a whole doc set, a few pages, or a single page. The report format stays the same; only the number of groups changes.
 
+## Impact
+
+An audit of one page or section takes **3–5 minutes**, compared with **4–6 hours** by hand. Most of that saving comes from searching the other sources (support channels, forums, autocomplete, and retrieval indexes) in one pass.
+
 ## How to use
 
 ```

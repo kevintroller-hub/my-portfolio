@@ -23,6 +23,14 @@ Runs a comprehensive content strategy and quality audit on an AsciiDoc documenta
 
 Each version has a `SKILL.md` and an `Assests/` folder with the audit checklists and frameworks. The skill saves its audits to a `Reports/` folder, which isn't included in this repo.
 
+## Impact
+
+An audit of a full documentation repository takes **10–15 minutes**, compared with about **48 hours** of reviewing page by page. Time varies with the size of the repo.
+
+## Example output
+
+[Runtime Platform content audit](examples/runtime-platform-content-audit.html) is a full audit of an 86-page doc set. It covers all seven phases in tabs, with summary cards, findings tables, and 25 prioritized action items. Product names are replaced with placeholders. To view it, download the file and open it in a browser.
+
 ## How to use
 
 ```

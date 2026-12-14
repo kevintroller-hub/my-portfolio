@@ -17,6 +17,10 @@ Turns a single AsciiDoc documentation page into a video script, written as a thr
 Create a video script for /path/to/your-file.adoc
 ```
 
+## Example output
+
+[Creating Alerts in Management Console](examples/alerts-in-management-console-video-script.md) shows the three-column format: an introduction, 11 numbered steps with narration and on-screen actions, and an outro. Product names are replaced with placeholders.
+
 ## What's in this folder
 
 The skill itself lives in [`create-video-script/`](create-video-script/):
@@ -28,6 +32,7 @@ The skill itself lives in [`create-video-script/`](create-video-script/):
 | `references/` | Video guidelines, script template, prompt, and samples |
 | `Video Assets/` | Working copies of the templates and prompt |
 | `Video Scripts/` | Example output script |
+| `examples/` | A sample generated script |
 | `evals/evals.json` | Test prompts for the skill |
 
 ## Related skills

@@ -1,0 +1,18 @@
+# Creating Alerts in Management Console
+Set up email notifications for application and server events in Management Console
+
+| Section | Voice over | Action on screen |
+|---------|-----------|------------------|
+| Introduction | Hi there! Today we're going to show you how to create alerts in Management Console. Alerts send email notifications when application or server events occur. In this video, you'll see how to set up a custom alert with specific conditions, configure email notifications, and manage alert recipients. | Standard intro |
+| 1 | Start by clicking Alerts in the left navigation pane. If this is your first alert, you'll see a prompt to create your first alert. If you already have alerts set up, you'll see your existing alerts list. | Sign in to the platform. Navigate to Management Console. Click Alerts in the left navigation pane. |
+| 2 | Click the blue plus icon to create a new alert. This opens the Create an Alert page where you configure your alert settings. | Click the blue plus (+) icon at the top of the Alerts page. |
+| 3 | Give your alert a unique and meaningful name. The name is limited to 40 characters, so choose something descriptive that helps you identify the alert later. | Enter an alert name in the Name field. Example: "High CPU Usage Warning". |
+| 4 | Select a severity level for your alert. You can choose Critical, Warning, or Info. The severity level helps you prioritize alerts when multiple notifications arrive. | Click the Severity level dropdown. Select Critical, Warning, or Info. |
+| 5 | Choose the source for your alert. You can monitor applications or servers. If your account supports local servers, both options appear in the dropdown. | Click the Source dropdown. Select Applications or Servers. |
+| 6 | Select which application or server to monitor. For applications, choose the deployment type: cloud deployment or local servers. For servers, select a single server, server group, or cluster. | Click the Applications or Servers dropdown. Select the specific application or server to monitor. |
+| 7 | Configure the condition that triggers your alert. The available conditions depend on your source type. Common conditions include CPU usage, memory usage, deployment events, and custom notifications. Some conditions require thresholds or time periods. | Click the Condition dropdown. Select a condition such as CPU usage or Deployment success. If needed, enter threshold values and duration settings. |
+| 8 | Write the subject line for the alert email. You can include variables to make the subject dynamic, like the resource name or severity level. | Enter a subject line in the Subject field. Example: "Alert: High CPU on ${resource}". |
+| 9 | Write the email message body. This is the main content recipients see when the alert triggers. You can include variables here too, providing context about what triggered the alert. | Enter the message text in the Message field. Include relevant details about the alert condition and any troubleshooting steps. |
+| 10 | Add recipients for your alert emails. You can select up to 20 platform user IDs and enter up to 20 email addresses. This ensures the right people get notified when the alert triggers. | Click the Recipients field. Select platform users from the dropdown or enter email addresses. Add multiple recipients as needed. |
+| 11 | Review all your alert settings to make sure everything is configured correctly. When you're ready, click Create Alert to save your new alert. Management Console activates the alert immediately and starts monitoring for the specified condition. | Review all fields. Click Create Alert button. |
+| Outro | To learn more, check out these resources. Or visit us at [community site]. | Standard outro |

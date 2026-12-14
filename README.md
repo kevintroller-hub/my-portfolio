@@ -44,6 +44,16 @@ Other pages I wrote or rewrote on the MuleSoft documentation site.
 | [Installing Anypoint Platform Private Cloud Edition](https://docs.mulesoft.com/private-cloud/latest/install-workflow) | Installing or upgrading the self-hosted platform, from pre-install checks to the install command | Kubernetes, NFS and CSI storage, container registries, DNS, TLS certificates | **Installation guide:** four stages, eight numbered pre-install steps, pcectl commands, and an annotated input.yaml template |
 | [Configure Horizontal Pod Autoscaling](https://docs.mulesoft.com/runtime-fabric/latest/configure-horizontal-autoscaling) | CPU-based autoscaling for apps: cluster setup, scaling policy, status checks, and troubleshooting | Kubernetes HPA, Mule apps and APIs, metrics server, Cluster Autoscaler, Helm, kubectl, Amazon EKS | **Task-based how-to:** six steps mixing kubectl and Runtime Manager UI, YAML manifests, and a Helm troubleshooting section |
 
+### Release notes
+
+Release notes I wrote, as part of each product's release cycle.
+
+| Release notes | What it covers | Technologies | Doc type and content |
+| --- | --- | --- | --- |
+| [Runtime Fabric 3.x Release Notes](https://docs.mulesoft.com/release-notes/runtime-fabric/runtime-fabric-release-notes-3.x.x) | Agent releases for the Kubernetes-based runtime, with supported Kubernetes versions and upgrade notes | Kubernetes, Helm, Red Hat OpenShift, container registries, TLS and mTLS certificates, FIPS | **Versioned release notes:** newest first, each with What's New, a Fixed Issues table, and supported Kubernetes versions, plus a Kubernetes support matrix |
+| [Hyperforce Release Notes](https://docs.mulesoft.com/hyperforce/hyperforce-release-notes) | Each new regional cloud and the features available in it. Written from scratch (see the [case](cases/hyperforce/)) | Multi-region cloud infrastructure, data residency, control planes | **Dated release notes:** What's New entries by region launch, with a feature table |
+| [CloudHub 2.0 Release Notes](https://docs.mulesoft.com/release-notes/cloudhub-2/cloudhub-2-release-notes) | Features and fixes for the managed container platform, from its launch onward | Ingress and path rewrite, VPN, private spaces, transit gateways, AWS PrivateLink, Horizontal Pod Autoscaling, Maven | **Dated release notes:** What's New entries and Fixed Issues tables |
+
 ### Videos
 
 Video scripts I wrote, embedded in the Runtime Fabric docs.
@@ -65,14 +75,23 @@ Each case follows the same template, created with my [create-portfolio-case](ski
 | 🛠️ Build & tooling | [fix-cx-build](skills/fix-cx-build/) · [docs-ui-mockup](skills/docs-ui-mockup/) |
 | 📊 Reporting & career | [run-monthly-tracker](skills/run-monthly-tracker/) · [check-resume-role](skills/check-resume-role/) · [create-portfolio-case](skills/create-portfolio-case/) |
 
+### Measured impact
+
+| Skill | What it automates | Time with the skill | Time by hand | Example |
+| --- | --- | --- | --- | --- |
+| [create-content-audit](skills/create-content-audit/) | A seven-phase audit of a whole docs repository | 10–15 minutes | About 48 hours | [Content audit report](skills/create-content-audit/examples/runtime-platform-content-audit.html) |
+| [audit-question-coverage](skills/audit-question-coverage/) | Measuring one page or section against real user and agent questions, across several sources | 3–5 minutes | 4–6 hours | — |
+| [draft-doc-from-issue](skills/draft-doc-from-issue/) | Analyzing a doc request, finding existing content, and drafting the update | 3–7 minutes | — | — |
+| [create-video-script](skills/create-video-script/) | Turning one doc page into a video script | — | — | [Video script](skills/create-video-script/examples/alerts-in-management-console-video-script.md) |
+
 See the [skills index](skills/) for a summary of each skill.
 
 ## ⚙️ Automation projects
 
-| Project | Summary |
-| --- | --- |
-| [video-script-pipeline](projects/video-script-pipeline/) | A multi-agent Claude Code pipeline that scans whole docs repos, finds pages that suit video, and writes, reviews, and logs a script for each one. |
-| [expense-analyzer](projects/expense-analyzer/) | Automates monthly credit card statement analysis: parses transactions, categorizes spend, and generates interactive HTML dashboards with charts, savings tips, and a year-over-year comparativo. |
+| Project | Summary | Impact | Example |
+| --- | --- | --- | --- |
+| [video-script-pipeline](projects/video-script-pipeline/) | A multi-agent Claude Code pipeline that scans whole docs repos, finds pages that suit video, and writes, reviews, and logs a script for each one. | **151 files** analyzed and **29 scripts** written in **25 minutes**, down from more than 3 weeks (**99% less time**) | [Generated script](projects/video-script-pipeline/examples/alerts-in-management-console-video-script.md) |
+| [expense-analyzer](projects/expense-analyzer/) | Automates monthly credit card statement analysis: parses transactions, categorizes spend, and generates interactive HTML dashboards with charts, savings tips, and a year-over-year comparativo. | Runs automatically every month, with no manual steps | [Demo dashboards](projects/expense-analyzer/#explore-the-demo) |
 
 See the [projects index](projects/) for details.
 

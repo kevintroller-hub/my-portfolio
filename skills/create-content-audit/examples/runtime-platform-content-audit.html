@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Runtime Platform — Content Audit</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f5f5f5; color: #222; font-size: 14px; line-height: 1.5; }
+  header { background: #1a1a2e; color: #fff; padding: 24px 32px; }
+  header h1 { font-size: 22px; font-weight: 700; }
+  header p { margin-top: 4px; color: #aab; font-size: 13px; }
+  .stat-bar { display: flex; flex-wrap: wrap; gap: 12px; padding: 20px 32px; background: #fff; border-bottom: 1px solid #e0e0e0; }
+  .stat-card { background: #f9f9fc; border: 1px solid #e2e2ef; border-radius: 8px; padding: 14px 20px; min-width: 120px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  .stat-card .num { font-size: 28px; font-weight: 700; color: #2d3a8c; }
+  .stat-card .lbl { font-size: 11px; color: #666; margin-top: 2px; text-transform: uppercase; letter-spacing: .03em; }
+  .stat-card.warn .num { color: #b45309; }
+  .stat-card.crit .num { color: #b91c1c; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 0; padding: 0 32px; background: #fff; border-bottom: 2px solid #e0e0e0; }
+  .tab-btn { padding: 12px 18px; border: none; background: none; cursor: pointer; font-size: 13px; font-weight: 500; color: #555; border-bottom: 3px solid transparent; margin-bottom: -2px; transition: color .2s, border-color .2s; white-space: nowrap; }
+  .tab-btn:hover { color: #2d3a8c; }
+  .tab-btn.active { color: #2d3a8c; border-bottom-color: #2d3a8c; }
+  .tab-panel { display: none; padding: 24px 32px; }
+  .tab-panel.active { display: block; }
+  h2 { font-size: 16px; font-weight: 700; margin-bottom: 14px; color: #1a1a2e; }
+  h3 { font-size: 14px; font-weight: 600; margin: 20px 0 10px; color: #333; }
+  p { margin-bottom: 12px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.07); margin-bottom: 24px; }
+  th { background: #1a1a2e; color: #fff; text-align: left; padding: 10px 14px; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; font-weight: 600; }
+  td { padding: 9px 14px; border-bottom: 1px solid #eeeeee; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr.pass td { background: #f0fdf4; }
+  tr.warn td { background: #fffbeb; }
+  tr.crit td { background: #fef2f2; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+  .badge.pass { background: #dcfce7; color: #16a34a; }
+  .badge.warn { background: #fef9c3; color: #ca8a04; }
+  .badge.crit { background: #fee2e2; color: #dc2626; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .pill { padding: 5px 14px; border-radius: 999px; border: 1.5px solid #ddd; background: #fff; cursor: pointer; font-size: 12px; font-weight: 600; color: #555; transition: background .15s, color .15s; }
+  .pill.active, .pill:hover { background: #2d3a8c; color: #fff; border-color: #2d3a8c; }
+  .pill.all { background: #2d3a8c; color: #fff; border-color: #2d3a8c; }
+  .summary-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-bottom: 24px; }
+  .summary-card { background: #fff; border-radius: 8px; padding: 16px 20px; box-shadow: 0 1px 4px rgba(0,0,0,.07); border-left: 4px solid #2d3a8c; }
+  .summary-card.warn { border-left-color: #f59e0b; }
+  .summary-card.crit { border-left-color: #ef4444; }
+  .summary-card h4 { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+  .summary-card p { font-size: 12px; color: #555; margin: 0; }
+  code { font-family: "Menlo", "Consolas", monospace; background: #f1f5f9; padding: 1px 5px; border-radius: 3px; font-size: 12px; }
+  ul { padding-left: 20px; margin-bottom: 12px; }
+  li { margin-bottom: 4px; }
+  .section-gap { height: 1px; background: #e5e7eb; margin: 20px 0; }
+  .note { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 10px 14px; border-radius: 0 6px 6px 0; margin-bottom: 16px; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Runtime Platform — Content Audit</h1>
+  <p>Component: <strong>runtime-platform v3.0</strong> &nbsp;|&nbsp; Audit Date: <strong>2026-07-03</strong> &nbsp;|&nbsp; Total Pages: <strong>86</strong> (97 files incl. partials &amp; attributes)</p>
+</header>
+
+<div class="stat-bar">
+  <div class="stat-card"><div class="num">86</div><div class="lbl">Total Pages</div></div>
+  <div class="stat-card crit"><div class="num">20</div><div class="lbl">Thin Pages (&lt;20 lines)</div></div>
+  <div class="stat-card warn"><div class="num">4</div><div class="lbl">Oversized (&gt;400 lines)</div></div>
+  <div class="stat-card warn"><div class="num">154</div><div class="lbl">Verbose Phrase Hits</div></div>
+  <div class="stat-card crit"><div class="num">1</div><div class="lbl">Empty Page</div></div>
+  <div class="stat-card warn"><div class="num">3</div><div class="lbl">Generic Titles (&lt;3 words)</div></div>
+  <div class="stat-card warn"><div class="num">2</div><div class="lbl">Duplicate Titles</div></div>
+  <div class="stat-card crit"><div class="num">1</div><div class="lbl">Missing Alt Text</div></div>
+  <div class="stat-card pass"><div class="num">51</div><div class="lbl">See Also Sections</div></div>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('overview')">Overview</button>
+  <button class="tab-btn" onclick="showTab('structure')">Structure</button>
+  <button class="tab-btn" onclick="showTab('quality')">Quality</button>
+  <button class="tab-btn" onclick="showTab('seo')">SEO &amp; Titles</button>
+  <button class="tab-btn" onclick="showTab('gaps')">Content Gaps</button>
+  <button class="tab-btn" onclick="showTab('reuse')">Reuse &amp; Links</button>
+  <button class="tab-btn" onclick="showTab('ai')">AI Readability</button>
+  <button class="tab-btn" onclick="showTab('actions')">Action Items</button>
+</div>
+
+<!-- ============================================================ OVERVIEW -->
+<div id="overview" class="tab-panel active">
+  <h2>Audit Overview</h2>
+
+  <div class="stat-bar" style="padding: 0 0 20px 0; background: none; border: none;">
+    <div class="stat-card"><div class="num">86</div><div class="lbl">Total Pages</div></div>
+    <div class="stat-card crit"><div class="num">20</div><div class="lbl">Thin Pages (&lt;20 lines)</div></div>
+    <div class="stat-card warn"><div class="num">4</div><div class="lbl">Oversized (&gt;400 lines)</div></div>
+    <div class="stat-card warn"><div class="num">154</div><div class="lbl">Verbose Phrase Hits</div></div>
+    <div class="stat-card crit"><div class="num">1</div><div class="lbl">Empty Page</div></div>
+    <div class="stat-card warn"><div class="num">3</div><div class="lbl">Generic Titles</div></div>
+  </div>
+
+  <div class="summary-grid">
+    <div class="summary-card crit">
+      <h4>Critical: 20 Thin or Empty Pages</h4>
+      <p>23% of pages are under 20 lines, including a completely empty release notes page. Many are pure link-list parent pages with no substantive content — a significant AI retrieval liability.</p>
+    </div>
+    <div class="summary-card crit">
+      <h4>Critical: deploy-app-platform-controller.adoc is 2,289 Lines</h4>
+      <p>One page is 2,289 lines — nearly 27× the recommended maximum. This is almost certainly a candidate for splitting into multiple focused topics.</p>
+    </div>
+    <div class="summary-card warn">
+      <h4>Important: 154 Verbose Phrase Hits Across 50+ Pages</h4>
+      <p>"You can," "you want," and "it is possible to" appear throughout the set. The top offenders are manage-schedules.adoc (11), install-helm.adoc (10), configure-local-registry.adoc (10).</p>
+    </div>
+    <div class="summary-card warn">
+      <h4>Important: No Dedicated Getting Started Section</h4>
+      <p>The nav jumps directly from Overview to Release Notes to Setting Up. There is no explicit Getting Started path for first-time users, which is a significant onboarding gap.</p>
+    </div>
+    <div class="summary-card warn">
+      <h4>Important: Troubleshooting Is Buried in Platform CLI Section</h4>
+      <p>The only troubleshooting page (troubleshoot-platform-cli.adoc) is nested four levels deep inside the Platform CLI tool section, not surfaced as a top-level navigation destination.</p>
+    </div>
+    <div class="summary-card warn">
+      <h4>Important: Duplicate Title and Content Overlap</h4>
+      <p>Two pages share the exact title "Managing Applications Deployed to Runtime Platform" (manage-apps-platform-cli.adoc and managing-apps-deployed-runtime-platform.adoc), creating ambiguity for readers and AI retrieval systems.</p>
+    </div>
+  </div>
+
+  <h3>Scope</h3>
+  <p>This audit covers all 7 phases: Phase 1 Repository Discovery, Phase 2 Structure, Phase 3 Content Quality, Phase 4 SEO &amp; Titles, Phase 5 Content Gaps, Phase 6 Reuse &amp; Links, and Phase 7 AI Readability. All checks were run against <code>modules/ROOT/pages/*.adoc</code> in the <strong>runtime-platform v3.0</strong> component.</p>
+</div>
+
+<!-- ============================================================ STRUCTURE -->
+<div id="structure" class="tab-panel">
+  <h2>Phase 2: Structure Audit</h2>
+
+  <div class="note">Nav evaluated against the Big Bucket Framework (JTBD approach). Nav depth measured from root level. Three visible levels = 3 clicks to reach content.</div>
+
+  <h3>Top-Level Nav Sections</h3>
+  <table>
+    <thead><tr><th>Section</th><th>Present</th><th>Max Depth</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr class="pass"><td>Overview (index.adoc as first topic)</td><td>✅</td><td>2</td><td>index.adoc is the first topic under the root entry</td></tr>
+      <tr class="pass"><td>Release Notes</td><td>✅</td><td>1</td><td>Present at top level; page itself is a partial include redirect</td></tr>
+      <tr class="crit"><td>Getting Started</td><td>❌</td><td>—</td><td>No dedicated Getting Started section. First-time user path is unclear — reader must infer from "Setting Up Runtime Platform"</td></tr>
+      <tr class="pass"><td>Setting Up / Installing</td><td>✅</td><td>4</td><td>"Setting Up Runtime Platform" covers install; depth reaches 4 levels (e.g., Configure Ingress &gt; specific ingress methods)</td></tr>
+      <tr class="pass"><td>Managing Runtime Platform</td><td>✅</td><td>2</td><td>Present; parent page is a thin link list</td></tr>
+      <tr class="pass"><td>Deploying Applications</td><td>✅</td><td>2</td><td>Well-structured; covers Management Console, CLI, Maven, proxies, Platform Controller</td></tr>
+      <tr class="pass"><td>Managing Applications</td><td>✅</td><td>2</td><td>Present; some overlap with Platform CLI section (see Reuse tab)</td></tr>
+      <tr class="pass"><td>Monitoring</td><td>✅</td><td>2</td><td>"Monitoring Applications" section present with Platform Monitoring, log4j, diagnostics</td></tr>
+      <tr class="warn"><td>Troubleshooting</td><td>⚠️</td><td>4</td><td>Only one troubleshooting page exists (troubleshoot-platform-cli.adoc), buried 4 levels deep inside the Platform CLI section. No top-level troubleshooting destination</td></tr>
+      <tr class="pass"><td>Security / Hardening</td><td>✅</td><td>4</td><td>"Hardening Runtime Platform" section covers security architecture, namespaces, FIPS, local registry, Kubernetes hardening</td></tr>
+      <tr class="pass"><td>Reference (Platform CLI)</td><td>✅</td><td>3</td><td>Platform CLI Reference page present; Platform CLI section has its own parallel sub-nav</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Nav Depth Issues</h3>
+  <table>
+    <thead><tr><th>Path</th><th>Depth</th><th>Issue</th></tr></thead>
+    <tbody>
+      <tr class="warn"><td>Setting Up &gt; Install Runtime Platform &gt; Install Using Helm</td><td>4</td><td>4 levels of depth; within acceptable bounds but approaching limit</td></tr>
+      <tr class="warn"><td>Setting Up &gt; Configure Runtime Platform &gt; Ingress &gt; Ingress Resource Template</td><td>5</td><td>5-level nesting exceeds the 3-click guideline</td></tr>
+      <tr class="warn"><td>Hardening &gt; Secure Runtime Platform &gt; Security Architecture</td><td>4</td><td>Security content is 4 levels deep</td></tr>
+      <tr class="warn"><td>Platform CLI &gt; Using Platform CLI for Runtime Platform &gt; Troubleshooting Runtime Platform</td><td>4</td><td>Troubleshooting buried 4 levels deep in a tool section</td></tr>
+      <tr class="crit"><td>Hardening Runtime Platform &gt; Kubernetes Permissions &gt; Platform CLI K8s Permissions</td><td>4</td><td>Permissions pages are 4 levels deep; grouped under Hardening rather than a reference section</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Structural Observations</h3>
+  <ul>
+    <li><strong>Platform CLI is double-navigated:</strong> Platform CLI content appears both inline within Setting Up (e.g., "Configuring Runtime Platform Using Platform CLI") and as a separate top-level "Using Platform CLI Tool" section, creating two parallel navigation paths to substantially overlapping content.</li>
+    <li><strong>Hardening Apps section is thin:</strong> The "Hardening Applications Deployed to Runtime Platform" section at the top level contains only 2 child pages, both under 20 lines. Consider merging into the Hardening Runtime Platform section or the Deploying/Managing sections.</li>
+    <li><strong>Uninstall is buried:</strong> Uninstall pages appear within the Setting Up section (under Upgrade) and also within the Platform CLI section, not surfaced as a discoverable top-level task.</li>
+  </ul>
+</div>
+
+<!-- ============================================================ QUALITY -->
+<div id="quality" class="tab-panel">
+  <h2>Phase 3: Content Quality Audit</h2>
+
+  <h3>Verbose Language — Top Offenders</h3>
+  <p>Total verbose phrase hits across all pages: <strong>154</strong>. Phrases counted: "you can," "you want," "have the option to," "it is possible to."</p>
+  <table>
+    <thead><tr><th>File</th><th>Hits</th><th>Action</th></tr></thead>
+    <tbody>
+      <tr class="crit"><td><code>manage-schedules.adoc</code></td><td>11</td><td>Rewrite passive/permissive constructions to direct imperatives</td></tr>
+      <tr class="crit"><td><code>install-helm.adoc</code></td><td>10</td><td>Review procedural steps for "you can" constructs; replace with direct instructions</td></tr>
+      <tr class="crit"><td><code>configure-local-registry.adoc</code></td><td>10</td><td>High density for a configuration page; reduce permissive framing</td></tr>
+      <tr class="warn"><td><code>custom-ingress-configuration.adoc</code></td><td>9</td><td>Review and rewrite</td></tr>
+      <tr class="warn"><td><code>deploy-app-platform-controller.adoc</code></td><td>6</td><td>6 hits in a 2,289-line file; lower density but needs review during split</td></tr>
+      <tr class="warn"><td><code>customize-kubernetes-crd.adoc</code></td><td>6</td><td>Review and rewrite</td></tr>
+      <tr class="warn"><td><code>configure-horizontal-autoscaling.adoc</code></td><td>6</td><td>Review and rewrite</td></tr>
+      <tr class="warn"><td><code>use-log4j-appender.adoc</code></td><td>5</td><td>Review and rewrite</td></tr>
+      <tr class="warn"><td><code>runtime-patch-updates.adoc</code></td><td>5</td><td>Review and rewrite</td></tr>
+      <tr class="warn"><td><code>proxy-deploy-runtime-platform.adoc</code></td><td>5</td><td>Review and rewrite</td></tr>
+      <tr class="warn"><td><code>install-openshift.adoc</code></td><td>5</td><td>Review and rewrite</td></tr>
+      <tr class="warn"><td><code>deploy-to-runtime-platform.adoc</code></td><td>5</td><td>Review and rewrite</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Admonition Density — Top Offenders</h3>
+  <p>Pages with high admonition counts may be overusing callouts as a substitute for integrated explanatory prose.</p>
+  <table>
+    <thead><tr><th>File</th><th>Admonition Count</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr class="crit"><td><code>deploy-app-platform-controller.adoc</code></td><td>7</td><td>Also the largest file (2,289 lines); admonitions spread across many sections</td></tr>
+      <tr class="crit"><td><code>configure-local-registry.adoc</code></td><td>7</td><td>High density for a 378-line page — review if warnings are integrated into prose</td></tr>
+      <tr class="warn"><td><code>deploy-to-runtime-platform.adoc</code></td><td>6</td><td>Review for integration into body text</td></tr>
+      <tr class="warn"><td><code>custom-ingress-configuration.adoc</code></td><td>6</td><td>Review for integration</td></tr>
+      <tr class="warn"><td><code>use-platform-monitoring.adoc</code></td><td>5</td><td>Review for integration</td></tr>
+      <tr class="warn"><td><code>persistence-gateway.adoc</code></td><td>5</td><td>Review for integration</td></tr>
+      <tr class="warn"><td><code>install-helm.adoc</code></td><td>5</td><td>Review for integration</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Page Length Distribution</h3>
+  <table>
+    <thead><tr><th>File</th><th>Lines</th><th>Status</th><th>Recommendation</th></tr></thead>
+    <tbody>
+      <tr class="crit"><td><code>runtime-platform-release-notes.adoc</code></td><td>0</td><td><span class="badge crit">Empty</span></td><td>Page contains only a partial include. Verify include is resolving; if this is intentional, add a short description so the page is not a dead end</td></tr>
+      <tr class="crit"><td><code>manage-apps-platform-cli.adoc</code></td><td>5</td><td><span class="badge crit">Thin</span></td><td>Pure include wrapper; merge with manage-apps-platform-cli-tool.adoc or add meaningful framing content</td></tr>
+      <tr class="crit"><td><code>manage-apps-platform-cli-tool.adoc</code></td><td>5</td><td><span class="badge crit">Thin</span></td><td>Pure include wrapper with duplicate title of manage-apps-platform-cli.adoc; consolidate these two files</td></tr>
+      <tr class="crit"><td><code>configure-ingress.adoc</code></td><td>6</td><td><span class="badge crit">Thin</span></td><td>Link list only; add overview paragraph explaining when to use each ingress approach</td></tr>
+      <tr class="crit"><td><code>uninstall-platform-cli.adoc</code></td><td>7</td><td><span class="badge crit">Thin</span></td><td>Include-only stub; ensure partial resolves and add context</td></tr>
+      <tr class="crit"><td><code>configure-platform-cli.adoc</code></td><td>8</td><td><span class="badge crit">Thin</span></td><td>Include-only stub; add description of what configuring with Platform CLI covers</td></tr>
+      <tr class="crit"><td><code>platform-k8s-practices.adoc</code></td><td>8</td><td><span class="badge crit">Thin</span></td><td>Link list with no substantive content; add Kubernetes best practices overview</td></tr>
+      <tr class="crit"><td><code>troubleshoot-platform-cli.adoc</code></td><td>9</td><td><span class="badge crit">Thin</span></td><td>Include-only stub; expand with common troubleshooting scenarios or add meaningful overview</td></tr>
+      <tr class="crit"><td><code>platform-app-permissions.adoc</code></td><td>10</td><td><span class="badge crit">Thin</span></td><td>Add description of why these permissions are required and when they apply</td></tr>
+      <tr class="warn"><td><code>hardening-apps-deployed-runtime-platform.adoc</code></td><td>13</td><td><span class="badge warn">Thin</span></td><td>Link list parent; add substantive overview of app hardening scope</td></tr>
+      <tr class="warn"><td><code>using-platform-cli-apps.adoc</code></td><td>13</td><td><span class="badge warn">Thin</span></td><td>Link list parent; add meaningful context about using Platform CLI for app management</td></tr>
+      <tr class="warn"><td><code>setting-up-platform-cli.adoc</code></td><td>14</td><td><span class="badge warn">Thin</span></td><td>Link list parent; add overview</td></tr>
+      <tr class="warn"><td><code>using-platform-cli-runtime.adoc</code></td><td>15</td><td><span class="badge warn">Thin</span></td><td>Link list parent; add overview</td></tr>
+      <tr class="warn"><td><code>view-health.adoc</code></td><td>15</td><td><span class="badge warn">Thin</span></td><td>Brief procedure page; consider whether it stands alone or should be merged into manage-index</td></tr>
+      <tr class="warn"><td><code>hardening-runtime-platform.adoc</code></td><td>16</td><td><span class="badge warn">Thin</span></td><td>Link list parent; add substantive overview of what hardening covers</td></tr>
+      <tr class="warn"><td><code>platform-cluster-config.adoc</code></td><td>16</td><td><span class="badge warn">Thin</span></td><td>Short reference table; adequate if table fully covers the topic</td></tr>
+      <tr class="warn"><td><code>platform-kubernetes-permissions.adoc</code></td><td>16</td><td><span class="badge warn">Thin</span></td><td>Link list parent; add overview of permission categories</td></tr>
+      <tr class="crit"><td><code>deploy-app-platform-controller.adoc</code></td><td>2,289</td><td><span class="badge crit">Oversized</span></td><td>2,289 lines is severely oversized. Split into: Overview/Concepts, Prerequisites, Installation, Configuration, Deploying Apps, Managing Apps, Troubleshooting (7+ separate topics)</td></tr>
+      <tr class="warn"><td><code>install-openshift.adoc</code></td><td>471</td><td><span class="badge warn">Oversized</span></td><td>Consider splitting prerequisites section from installation procedure</td></tr>
+      <tr class="warn"><td><code>install-helm.adoc</code></td><td>459</td><td><span class="badge warn">Oversized</span></td><td>Consider splitting prerequisites from installation steps</td></tr>
+      <tr class="warn"><td><code>configure-ingress-http-resource.adoc</code></td><td>417</td><td><span class="badge warn">Oversized</span></td><td>Borderline; review for splitting opportunity</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Heading Depth</h3>
+  <table>
+    <thead><tr><th>File</th><th>Heading Level</th><th>Issue</th></tr></thead>
+    <tbody>
+      <tr class="crit"><td><code>deploy-app-platform-controller.adoc</code></td><td>H5 (=====)</td><td>H5 headings at lines 1918 and 1926 — deeply nested, signals structure needs redesign</td></tr>
+      <tr class="warn"><td><code>install-openshift.adoc</code></td><td>Line 387: =======</td><td>7-equals heading is likely a markup error or conflict marker — needs immediate fix</td></tr>
+      <tr class="warn"><td><code>app-to-app-requests.adoc</code></td><td>H4 (====)</td><td>H4 headings at lines 26 and 33; review if nesting can be flattened</td></tr>
+      <tr class="warn"><td><code>custom-ingress-configuration.adoc</code></td><td>H4 (====)</td><td>H4 headings used for example delimiters; these appear to be AsciiDoc example blocks (====), not heading markers — verify markup intent</td></tr>
+      <tr class="warn"><td><code>migrate-log-forwarding.adoc</code></td><td>H4 (====)</td><td>H4 delimiters — verify these are example blocks vs. headings</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Image Accessibility</h3>
+  <table>
+    <thead><tr><th>File</th><th>Image</th><th>Issue</th></tr></thead>
+    <tbody>
+      <tr class="crit"><td><code>security-architecture.adoc</code></td><td><code>image::platform-security-architecture-diagram.png[]</code></td><td>Missing alt text — critical for accessibility and AI retrieval. Add descriptive alt text explaining the architecture shown.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ============================================================ SEO & TITLES -->
+<div id="seo" class="tab-panel">
+  <h2>Phase 4: SEO &amp; Titles</h2>
+  <p>86 H1 titles extracted. Checks: short/generic titles (&lt;3 words), missing product context, format inconsistency, duplicates.</p>
+
+  <h3>Duplicate Titles</h3>
+  <table>
+    <thead><tr><th>Title</th><th>File 1</th><th>File 2</th><th>Issue</th></tr></thead>
+    <tbody>
+      <tr class="crit">
+        <td>Managing Applications Deployed to Runtime Platform</td>
+        <td><code>manage-apps-platform-cli-tool.adoc</code></td>
+        <td><code>managing-apps-deployed-runtime-platform.adoc</code></td>
+        <td>Exact duplicate title. manage-apps-platform-cli-tool is a 5-line stub that includes the same partial as manage-apps-platform-cli. Consolidate or differentiate.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Generic Titles (fewer than 3 words)</h3>
+  <table>
+    <thead><tr><th>File</th><th>Title</th><th>Recommendation</th></tr></thead>
+    <tbody>
+      <tr class="warn"><td><code>platform-cluster-config.adoc</code></td><td>= Cluster Configurations</td><td>Rename to "Cluster Configurations for Runtime Platform" to add product context</td></tr>
+      <tr class="warn"><td><code>platform-scale.adoc</code></td><td>= Scalability Benchmarks</td><td>Rename to "Runtime Platform Scalability Benchmarks" to add product context</td></tr>
+      <tr class="warn"><td><code>platform-cli-reference.adoc</code></td><td>= Platform CLI Reference</td><td>Consider "Platform CLI Command Reference" for specificity, though current title is acceptable</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Title Format Issues</h3>
+  <table>
+    <thead><tr><th>File</th><th>Title</th><th>Issue</th><th>Recommendation</th></tr></thead>
+    <tbody>
+      <tr class="warn">
+        <td><code>manage-schedules.adoc</code></td>
+        <td>= Managing Applications Schedules</td>
+        <td>Missing "on Runtime Platform" product context; grammatically, "Applications Schedules" should be "Application Schedules"</td>
+        <td>Rename to "Managing Application Schedules on Runtime Platform"</td>
+      </tr>
+      <tr class="warn">
+        <td><code>prereq-firewalld-forwarding.adoc</code></td>
+        <td>= Enabling Forwarding When Using firewalld</td>
+        <td>Missing Runtime Platform product context</td>
+        <td>"Enabling IP Forwarding on firewalld for Runtime Platform"</td>
+      </tr>
+      <tr class="warn">
+        <td><code>use-log4j-appender.adoc</code></td>
+        <td>= Exporting Telemetry Externally</td>
+        <td>Vague; doesn't include Runtime Platform context or Log4j method</td>
+        <td>"Exporting Telemetry Externally from Runtime Platform Using Log4j"</td>
+      </tr>
+      <tr class="warn">
+        <td><code>migrate-log-forwarding.adoc</code></td>
+        <td>= Migrate Log Forwarding Before Upgrading Runtime Platform</td>
+        <td>Uses imperative "Migrate" inconsistently vs. gerund format used elsewhere (e.g., "Managing", "Configuring")</td>
+        <td>Standardize to "Migrating Log Forwarding Before Upgrading Runtime Platform"</td>
+      </tr>
+      <tr class="warn">
+        <td><code>install-platform-cli.adoc</code></td>
+        <td>= Install the Runtime Platform Command Line Tool</td>
+        <td>Uses imperative "Install" vs. gerund used in most other install pages</td>
+        <td>"Installing the Runtime Platform Command Line Tool (Platform CLI)"</td>
+      </tr>
+      <tr class="warn">
+        <td><code>configure-local-registry.adoc</code></td>
+        <td>= Configure a Local Registry for Runtime Platform</td>
+        <td>Uses imperative "Configure" inconsistently with other "Configuring" titles</td>
+        <td>"Configuring a Local Registry for Runtime Platform"</td>
+      </tr>
+      <tr class="warn">
+        <td><code>uninstall-platform-cli.adoc</code></td>
+        <td>= Uninstall Runtime Platform Using Platform CLI</td>
+        <td>Uses imperative "Uninstall" inconsistently with "Uninstalling Runtime Platform" (uninstall-self.adoc)</td>
+        <td>"Uninstalling Runtime Platform Using Platform CLI"</td>
+      </tr>
+      <tr class="warn">
+        <td><code>upgrade-pre-requisites.adoc</code></td>
+        <td>= Update platform-daemon Container Resources When Upgrading Runtime Platform on Red Hat OpenShift</td>
+        <td>Very long; uses "Update" imperative; "platform-daemon" unexplained in title; miscategorized as "pre-requisites" in filename</td>
+        <td>"Updating platform-daemon Container Resources Before Upgrading Runtime Platform on OpenShift"</td>
+      </tr>
+      <tr class="pass">
+        <td><code>index.adoc</code></td>
+        <td>= Runtime Platform Overview</td>
+        <td>Good — includes full product name and topic type</td>
+        <td>No action needed</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Short Description Coverage</h3>
+  <p>All pages reviewed have at least a brief paragraph after the H1 title. No pages were found where the first non-blank content after the H1 is another heading. However, many parent/link-list pages have very thin opening paragraphs (1 sentence) that do not provide enough context for AI retrieval.</p>
+</div>
+
+<!-- ============================================================ CONTENT GAPS -->
+<div id="gaps" class="tab-panel">
+  <h2>Phase 5: Content Gaps</h2>
+  <p>User journey phases mapped against actual content in <code>modules/ROOT/pages/</code>. Gaps identified from nav structure and file list evidence only.</p>
+
+  <table>
+    <thead><tr><th>Journey Phase</th><th>Coverage</th><th>Gap / Opportunity</th></tr></thead>
+    <tbody>
+      <tr class="pass">
+        <td><strong>Overview</strong><br>Product value, benefits, use cases</td>
+        <td><span class="badge pass">✅ Good</span></td>
+        <td>index.adoc (180 lines) provides product overview. Security architecture page adds depth. Good coverage at this phase.</td>
+      </tr>
+      <tr class="crit">
+        <td><strong>Onboarding / Getting Started</strong><br>First-time user path</td>
+        <td><span class="badge crit">❌ Missing</span></td>
+        <td>No "Getting Started" section or page. The requirements and limitations page (limitations-self.adoc) is linked early but a coherent "start here" flow is absent. New users must infer the correct starting point from "Setting Up Runtime Platform."</td>
+      </tr>
+      <tr class="pass">
+        <td><strong>Install / Setup</strong><br>Installation and configuration</td>
+        <td><span class="badge pass">✅ Good</span></td>
+        <td>Comprehensive coverage: Helm, OpenShift (K8s Operator), Platform CLI paths, network configuration, multi-instance scenarios. Install content is thorough but deep in the nav tree (4–5 levels).</td>
+      </tr>
+      <tr class="pass">
+        <td><strong>Top Jobs (Deploy)</strong><br>Primary user tasks</td>
+        <td><span class="badge pass">✅ Good</span></td>
+        <td>Deployment covered via Management Console UI, CLI, Maven, proxies, Platform Controller. Resource allocation, namespaces, and status messages are present. Strong coverage.</td>
+      </tr>
+      <tr class="warn">
+        <td><strong>Top Jobs (Manage &amp; Monitor)</strong><br>Day-2 operations</td>
+        <td><span class="badge warn">⚠️ Thin</span></td>
+        <td>Managing apps has some pages but the management section (manage-index.adoc) is mostly a link list. Monitoring section covers Platform Monitoring and log4j but lacks coverage of alerting, capacity planning, or performance tuning beyond scalability benchmarks.</td>
+      </tr>
+      <tr class="crit">
+        <td><strong>Troubleshooting</strong><br>Error resolution, common problems</td>
+        <td><span class="badge crit">❌ Missing</span></td>
+        <td>Only one troubleshooting page (troubleshoot-platform-cli.adoc) exists, and it is a thin include stub (9 lines) buried inside the Platform CLI section. No general troubleshooting guide covering installation failures, deployment errors, network issues, or upgrade problems. deployment-status-messages.adoc partially fills this gap for app deployment errors but is not categorized as troubleshooting.</td>
+      </tr>
+      <tr class="warn">
+        <td><strong>Reference</strong><br>CLI reference, config reference</td>
+        <td><span class="badge warn">⚠️ Thin</span></td>
+        <td>platform-cli-reference.adoc (40 lines) is the only reference page. No API reference, no configuration options reference, no environment variable reference. For a tool that integrates deeply with Kubernetes, a more complete reference section is expected.</td>
+      </tr>
+      <tr class="warn">
+        <td><strong>Upgrade / Migrate</strong><br>Version upgrade, platform migration</td>
+        <td><span class="badge warn">⚠️ Thin</span></td>
+        <td>Upgrade content exists (Helm, OpenShift, Platform CLI paths) but the upgrade parent page (upgrade-index.adoc, 18 lines) is thin. No pre-upgrade checklist page. migrate-helm.adoc covers Helm migration but no broader migration guide exists.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ============================================================ REUSE & LINKS -->
+<div id="reuse" class="tab-panel">
+  <h2>Phase 6: Reuse &amp; Links</h2>
+
+  <h3>Link Quality</h3>
+  <table>
+    <thead><tr><th>Metric</th><th>Count</th><th>Assessment</th></tr></thead>
+    <tbody>
+      <tr class="pass"><td>Auto-title xrefs (<code>xref:file.adoc[]</code>)</td><td>19</td><td><span class="badge pass">Good</span> — auto-title xrefs use the page title, reducing hardcoded link maintenance</td></tr>
+      <tr class="pass"><td>Hardcoded title xrefs (<code>xref:file.adoc[text]</code>)</td><td>0</td><td><span class="badge pass">Good</span> — no hardcoded single-character titles found</td></tr>
+      <tr class="warn"><td>Generic link text ("learn more")</td><td>3</td><td><span class="badge warn">Review</span> — 3 instances of "learn more" found in associate-environments.adoc (×2) and upgrade-self-managed.adoc</td></tr>
+    </tbody>
+  </table>
+
+  <h3>See Also Coverage</h3>
+  <table>
+    <thead><tr><th>Metric</th><th>Value</th><th>Assessment</th></tr></thead>
+    <tbody>
+      <tr class="pass"><td>Pages with "See Also" sections</td><td>51 of 86 (59%)</td><td><span class="badge pass">Good</span> — majority of pages include related-content links</td></tr>
+      <tr class="warn"><td>Pages without "See Also"</td><td>35 (41%)</td><td><span class="badge warn">Review</span> — particularly thin and parent pages missing See Also; verify these don't leave users at dead ends</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Content Overlap and Duplicate Content</h3>
+  <table>
+    <thead><tr><th>File / Pattern</th><th>Issue Type</th><th>Recommendation</th></tr></thead>
+    <tbody>
+      <tr class="crit">
+        <td><code>manage-apps-platform-cli.adoc</code> and <code>manage-apps-platform-cli-tool.adoc</code></td>
+        <td>Duplicate title and content</td>
+        <td>Both have identical titles and both include <code>_partials/manage-apps-platform-cli-content.adoc</code>. These are effectively the same page. Delete one and redirect the other, or consolidate into a single page.</td>
+      </tr>
+      <tr class="warn">
+        <td>Platform CLI content appears in two nav sections</td>
+        <td>Parallel navigation paths</td>
+        <td>Platform CLI configuration/installation appears under "Setting Up Runtime Platform" (with xref links to install-platform-cli.adoc) AND as a separate "Using Platform CLI Tool" top-level section. Consolidate into one canonical Platform CLI section or clearly differentiate the purposes.</td>
+      </tr>
+      <tr class="warn">
+        <td><code>protect-app-properties.adoc</code> and <code>manage-secure-properties.adoc</code></td>
+        <td>Potential topic overlap</td>
+        <td>Both cover protecting application property values. protect-app-properties.adoc covers Runtime Platform natively; manage-secure-properties.adoc covers Platform CLI approach. Review for overlap and ensure clear differentiation in titles and short descriptions.</td>
+      </tr>
+      <tr class="warn">
+        <td><code>install-self-managed.adoc</code> and <code>using-platform-cli-runtime.adoc &gt; install-self-managed.adoc</code></td>
+        <td>Duplicate nav entry</td>
+        <td>The same install-self-managed.adoc page is referenced from both the Setting Up section and the Using Platform CLI section. This creates two nav paths to the same content — verify this is intentional.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Reuse — Existing Partials</h3>
+  <p>The doc set makes good use of partials. The following partials exist and are actively used:</p>
+  <ul>
+    <li><code>_partials/manage-apps-platform-cli-content.adoc</code> — included by both manage-apps-platform-cli.adoc and manage-apps-platform-cli-tool.adoc (see overlap issue above)</li>
+    <li><code>_partials/platform-cli-commands.adoc</code> — used with tags for configure, troubleshoot, and uninstall Platform CLI operations</li>
+    <li><code>_partials/include-manage-proxies.adoc</code> — included with tags in manage-proxy-self.adoc</li>
+    <li><code>_partials/include-deploy-resource-allocation.adoc</code> — shared deployment resource content</li>
+    <li><code>_partials/include-install-tasks.adoc</code>, <code>_partials/include-ingress-tasks.adoc</code> — install and ingress task reuse</li>
+    <li><code>_partials/log-console-stdout.adoc</code> — included in customize-kubernetes-crd.adoc</li>
+    <li><code>_partials/select-private-space.adoc</code> — included in manage-schedules.adoc</li>
+  </ul>
+  <p><strong>Reuse opportunity:</strong> Prerequisites sections appear to be repeated across install pages (install-helm.adoc, install-openshift.adoc, install-self-managed.adoc). Consider extracting shared prerequisites into a partial.</p>
+</div>
+
+<!-- ============================================================ AI READABILITY -->
+<div id="ai" class="tab-panel">
+  <h2>Phase 7: AI Readability</h2>
+  <p>Scored against the criteria in <code>Assests/ai-content-optimization.md</code>. Retrieval (RAG, MCP, web-scale assistants) is the primary optimization target.</p>
+
+  <table>
+    <thead><tr><th>Criterion</th><th>Score</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr class="warn">
+        <td><strong>Section Sizing (150–380 words target)</strong></td>
+        <td><span class="badge warn">⚠️</span></td>
+        <td>20 pages are under 20 lines (well below the 150-word floor). deploy-app-platform-controller.adoc at 2,289 lines is far above any reasonable ceiling. Most mid-range pages (50–200 lines) appear well-sized, but the extremes are significant retrieval liabilities.</td>
+      </tr>
+      <tr class="crit">
+        <td><strong>Self-Contained Sections</strong></td>
+        <td><span class="badge crit">❌</span></td>
+        <td>Multiple instances of "in the next step," "in the previous step," "see above/below" patterns found. Key offenders: deploy-app-platform-controller.adoc (step references across long procedure), install-self-managed.adoc ("Copy this data to the clipboard for use in the next section"), install-multiple-instances.adoc ("the previous step"), configure-ingress-http-resource.adoc ("in the previous example").</td>
+      </tr>
+      <tr class="warn">
+        <td><strong>Orphaned Pronouns / Demonstratives</strong></td>
+        <td><span class="badge warn">⚠️</span></td>
+        <td>20+ instances of sentences beginning with "This," "These," or "It" found across the doc set. Key examples in deployment-status-messages.adoc (4 occurrences), use-platform-monitoring.adoc, configure-local-registry.adoc, custom-ingress-configuration.adoc. These pronoun-led sentences lose their meaning when a section is retrieved without surrounding context.</td>
+      </tr>
+      <tr class="warn">
+        <td><strong>Generic Link Text</strong></td>
+        <td><span class="badge warn">⚠️</span></td>
+        <td>3 instances of "learn more" found (associate-environments.adoc ×2, upgrade-self-managed.adoc). No "click here" instances found. Limited scope issue but should be addressed.</td>
+      </tr>
+      <tr class="pass">
+        <td><strong>Short Descriptions / Lead Paragraphs</strong></td>
+        <td><span class="badge pass">✅</span></td>
+        <td>All pages have at least some content after the H1. No pages found where the first non-blank post-title content is a heading. However, many parent pages have very brief (1-sentence) leads that don't include the what/who/when-to-use context the AI optimization guide recommends.</td>
+      </tr>
+      <tr class="crit">
+        <td><strong>Alt Text on Images</strong></td>
+        <td><span class="badge crit">❌</span></td>
+        <td>security-architecture.adoc line 14: <code>image::platform-security-architecture-diagram.png[]</code> — missing alt text. This is the Runtime Platform security architecture diagram, a key conceptual visual. Without alt text, AI systems and screen readers cannot extract meaning from this image.</td>
+      </tr>
+      <tr class="warn">
+        <td><strong>Code Sample Quality</strong></td>
+        <td><span class="badge warn">⚠️</span></td>
+        <td>Most code blocks are preceded by procedural step context (good). A grep scan of code block lead sentences shows adequate coverage across primary install and config pages. The main concern is deploy-app-platform-controller.adoc, where code blocks embedded in an oversized file may lack sufficient standalone context when retrieved.</td>
+      </tr>
+      <tr class="warn">
+        <td><strong>Parent Page Completeness</strong></td>
+        <td><span class="badge warn">⚠️</span></td>
+        <td>Multiple parent pages (configure-ingress.adoc, configure-kubernetes.adoc, hardening-runtime-platform.adoc, secure-runtime-platform.adoc, manage-index.adoc, managing-apps-deployed-runtime-platform.adoc) are thin link lists without the overview, "when to use which child," or cross-cutting context that the AI optimization guide requires for parent page completeness. These pages get deprioritized by AI retrieval systems and leave readers without the context to choose the right subtopic.</td>
+      </tr>
+      <tr class="pass">
+        <td><strong>Descriptive Headings</strong></td>
+        <td><span class="badge pass">✅</span></td>
+        <td>Most headings include feature names, product terms, and action verbs. The Runtime Platform product name appears consistently in titles across the doc set. Minor exceptions are the generic titles flagged in Phase 4 (Cluster Configurations, Scalability Benchmarks).</td>
+      </tr>
+      <tr class="warn">
+        <td><strong>Canonical Topics (No Duplication)</strong></td>
+        <td><span class="badge warn">⚠️</span></td>
+        <td>The manage-apps-platform-cli.adoc / manage-apps-platform-cli-tool.adoc duplication and the parallel Platform CLI nav paths create split authority. AI retrieval will surface inconsistent results from these near-duplicate pages. Consolidation is required to establish a single canonical source for Platform CLI app management content.</td>
+      </tr>
+      <tr class="pass">
+        <td><strong>Plain Language</strong></td>
+        <td><span class="badge warn">⚠️</span></td>
+        <td>154 verbose phrase hits indicate a moderate plain language issue. "You can" framing is the dominant pattern — it shifts focus from the product to the user in a permissive way. Replace with active-voice, direct instructions throughout.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>AI Readability Recommendations</h3>
+  <ol style="padding-left: 20px; line-height: 1.8;">
+    <li><strong>Split deploy-app-platform-controller.adoc immediately.</strong> At 2,289 lines, no RAG system will retrieve meaningful chunks from this file. Break it into 7–10 focused topics.</li>
+    <li><strong>Add substantive content to all 20 thin parent pages.</strong> Link-list-only parent pages provide no retrieval value. Each parent page needs an overview (what the section covers), a "when to use which child" guide, and at least one example.</li>
+    <li><strong>Replace all pronoun-led sentences at section starts.</strong> Replace "This," "These," "It" with the specific noun (feature name, component, setting) so each section stands alone when retrieved without context.</li>
+    <li><strong>Add descriptive alt text to the security architecture diagram.</strong> Describe what the diagram shows: the components, their relationships, and the security boundary.</li>
+    <li><strong>Consolidate the duplicate Platform CLI content.</strong> Establish one canonical source for Platform CLI app management; AI systems currently split authority between two identical pages.</li>
+    <li><strong>Create a Getting Started topic</strong> that sequences the first-time user path: prerequisites → install method selection → first deployment. This is a high-value retrieval target for new users.</li>
+    <li><strong>Create a top-level Troubleshooting section.</strong> A dedicated troubleshooting hub with common installation, deployment, and networking problems will be retrieved frequently by support queries.</li>
+  </ol>
+</div>
+
+<!-- ============================================================ ACTION ITEMS -->
+<div id="actions" class="tab-panel">
+  <h2>Action Items</h2>
+
+  <div class="pills">
+    <button class="pill all" onclick="filterActions('all')">All</button>
+    <button class="pill" onclick="filterActions('p1')">P1 Critical</button>
+    <button class="pill" onclick="filterActions('p2')">P2 Important</button>
+    <button class="pill" onclick="filterActions('p3')">P3 Backlog</button>
+  </div>
+
+  <h3>P1 Critical</h3>
+  <table>
+    <thead><tr><th>#</th><th>Task</th><th>File(s)</th><th>Effort</th><th>Owner</th></tr></thead>
+    <tbody class="filterable p1">
+      <tr class="crit">
+        <td>1</td>
+        <td>Split deploy-app-platform-controller.adoc (2,289 lines) into 7–10 focused topics covering overview, prerequisites, installation, configuration, deploying apps, managing apps, and troubleshooting</td>
+        <td><code>deploy-app-platform-controller.adoc</code></td>
+        <td>Large</td>
+        <td>Writer</td>
+      </tr>
+      <tr class="crit">
+        <td>2</td>
+        <td>Consolidate duplicate pages with identical title "Managing Applications Deployed to Runtime Platform" — delete manage-apps-platform-cli-tool.adoc and update all xrefs to point to the remaining page</td>
+        <td><code>manage-apps-platform-cli.adoc</code>, <code>manage-apps-platform-cli-tool.adoc</code></td>
+        <td>Small</td>
+        <td>Writer</td>
+      </tr>
+      <tr class="crit">
+        <td>3</td>
+        <td>Add descriptive alt text to the security architecture diagram describing the components and their security relationships</td>
+        <td><code>security-architecture.adoc</code></td>
+        <td>Small</td>
+        <td>Writer</td>
+      </tr>
+      <tr class="crit">
+        <td>4</td>
+        <td>Fix markup error on line 387 of install-openshift.adoc — "=======" appears to be a merge conflict marker or malformed heading; resolve before next publish</td>
+        <td><code>install-openshift.adoc</code></td>
+        <td>Small</td>
+        <td>Writer/Dev</td>
+      </tr>
+      <tr class="crit">
+        <td>5</td>
+        <td>Create a Getting Started topic that sequences the first-time user path: prerequisites check → choosing an install method → first Runtime Platform deployment. Add to nav as top-level section.</td>
+        <td>New file: <code>getting-started.adoc</code></td>
+        <td>Medium</td>
+        <td>Writer</td>
+      </tr>
+      <tr class="crit">
+        <td>6</td>
+        <td>Create a top-level Troubleshooting section with a parent page and at least 3–5 troubleshooting topics covering install failures, deployment errors, network issues, and upgrade problems</td>
+        <td>New section; expand <code>troubleshoot-platform-cli.adoc</code></td>
+        <td>Large</td>
+        <td>Writer + SME</td>
+      </tr>
+      <tr class="crit">
+        <td>7</td>
+        <td>Investigate and fix runtime-platform-release-notes.adoc — page is empty (0 bytes). Verify the partial include resolves in production; if the release notes live in another repo, ensure the build correctly pulls them.</td>
+        <td><code>runtime-platform-release-notes.adoc</code></td>
+        <td>Small</td>
+        <td>Writer/Dev</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>P2 Important</h3>
+  <table>
+    <thead><tr><th>#</th><th>Task</th><th>File(s)</th><th>Effort</th><th>Owner</th></tr></thead>
+    <tbody class="filterable p2">
+      <tr class="warn">
+        <td>8</td>
+        <td>Add substantive content (overview, when-to-use-which-child, example) to all thin parent pages that are currently link-list only: configure-ingress.adoc, hardening-runtime-platform.adoc, secure-runtime-platform.adoc, manage-index.adoc, managing-apps-deployed-runtime-platform.adoc, configure-kubernetes.adoc, platform-kubernetes-permissions.adoc</td>
+        <td>7 parent pages</td>
+        <td>Medium</td>
+        <td>Writer</td>
+      </tr>
+      <tr class="warn">
+        <td>9</td>
+        <td>Replace all pronoun-led sentences at section starts with specific nouns. Priority files: deployment-status-messages.adoc (4 instances), use-platform-monitoring.adoc, custom-ingress-configuration.adoc, configure-local-registry.adoc</td>
+        <td>~15 files</td>
+        <td>Medium</td>
+        <td>Writer</td>
+      </tr>
+      <tr class="warn">
+        <td>10</td>
+        <td>Reduce verbose language ("you can," "you want") in top offenders: manage-schedules.adoc (11), install-helm.adoc (10), configure-local-registry.adoc (10), custom-ingress-configuration.adoc (9)</td>
+        <td>12+ files (154 total hits)</td>
+        <td>Medium</td>
+        <td>Writer</td>
+      </tr>
+      <tr class="warn">
+        <td>11</td>
+        <td>Resolve the Platform CLI dual-nav issue: either consolidate Platform CLI content into one top-level section, or clearly differentiate the two nav paths with distinct scopes and titles</td>
+        <td>Nav.adoc + Platform CLI section pages</td>
+        <td>Medium</td>
+        <td>Writer/IA</td>
+      </tr>
+      <tr class="warn">
+        <td>12</td>
+        <td>Standardize title format across all install/configure/upgrade pages to use consistent gerund form (Installing, Configuring, Upgrading). Fix: configure-local-registry.adoc, install-platform-cli.adoc, uninstall-platform-cli.adoc, migrate-log-forwarding.adoc</td>
+        <td>4 files</td>
+        <td>Small</td>
+        <td>Writer</td>
+      </tr>
+      <tr class="warn">
+        <td>13</td>
+        <td>Add product context to generic titles: "Cluster Configurations" → "Cluster Configurations for Runtime Platform," "Scalability Benchmarks" → "Runtime Platform Scalability Benchmarks"</td>
+        <td><code>platform-cluster-config.adoc</code>, <code>platform-scale.adoc</code></td>
+        <td>Small</td>
+        <td>Writer</td>
+      </tr>
+      <tr class="warn">
+        <td>14</td>
+        <td>Replace "learn more" generic link text in associate-environments.adoc (×2) and upgrade-self-managed.adoc with descriptive link text naming the destination</td>
+        <td><code>associate-environments.adoc</code>, <code>upgrade-self-managed.adoc</code></td>
+        <td>Small</td>
+        <td>Writer</td>
+      </tr>
+      <tr class="warn">
+        <td>15</td>
+        <td>Move Troubleshooting from buried Platform CLI section (4 levels deep) to a top-level nav entry accessible from the main navigation</td>
+        <td><code>nav.adoc</code></td>
+        <td>Small</td>
+        <td>Writer/IA</td>
+      </tr>
+      <tr class="warn">
+        <td>16</td>
+        <td>Review and differentiate protect-app-properties.adoc and manage-secure-properties.adoc — both cover protecting application property values; ensure each has a distinct title, clear scope, and the short description states the audience and when-to-use context</td>
+        <td><code>protect-app-properties.adoc</code>, <code>manage-secure-properties.adoc</code></td>
+        <td>Small</td>
+        <td>Writer</td>
+      </tr>
+      <tr class="warn">
+        <td>17</td>
+        <td>Expand thin Platform CLI stub pages with meaningful content or merge into their parent pages: configure-platform-cli.adoc (8 lines), uninstall-platform-cli.adoc (7 lines), troubleshoot-platform-cli.adoc (9 lines)</td>
+        <td>3 Platform CLI stub pages</td>
+        <td>Medium</td>
+        <td>Writer + SME</td>
+      </tr>
+      <tr class="warn">
+        <td>18</td>
+        <td>Review admonition-heavy pages (deploy-app-platform-controller.adoc: 7, configure-local-registry.adoc: 7, deploy-to-runtime-platform.adoc: 6) and integrate warnings into body prose where appropriate</td>
+        <td>3 files</td>
+        <td>Medium</td>
+        <td>Writer</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>P3 Backlog</h3>
+  <table>
+    <thead><tr><th>#</th><th>Task</th><th>File(s)</th><th>Effort</th><th>Owner</th></tr></thead>
+    <tbody class="filterable p3">
+      <tr class="pass">
+        <td>19</td>
+        <td>Add a comprehensive Reference section covering environment variables, Helm chart values, configuration options, and the Runtime Platform API — currently only Platform CLI commands are referenced</td>
+        <td>New reference section</td>
+        <td>Large</td>
+        <td>Writer + SME</td>
+      </tr>
+      <tr class="pass">
+        <td>20</td>
+        <td>Consider splitting configure-ingress-http-resource.adoc (417 lines) and install-helm.adoc / install-openshift.adoc (459/471 lines) — at minimum, extract prerequisites into reusable partials</td>
+        <td>3 files</td>
+        <td>Medium</td>
+        <td>Writer</td>
+      </tr>
+      <tr class="pass">
+        <td>21</td>
+        <td>Reduce nav depth for ingress configuration (currently 5 levels deep: root &gt; Setting Up &gt; Configure Runtime Platform &gt; Ingress &gt; Specific Ingress Method); consider restructuring the ingress sub-section</td>
+        <td><code>nav.adoc</code></td>
+        <td>Medium</td>
+        <td>Writer/IA</td>
+      </tr>
+      <tr class="pass">
+        <td>22</td>
+        <td>Evaluate the Hardening Apps section (hardening-apps-deployed-runtime-platform.adoc, 13 lines) — consider merging into the "Deploying Applications" or "Managing Applications" sections rather than a standalone thin section</td>
+        <td><code>hardening-apps-deployed-runtime-platform.adoc</code></td>
+        <td>Small</td>
+        <td>Writer/IA</td>
+      </tr>
+      <tr class="pass">
+        <td>23</td>
+        <td>Add a pre-upgrade checklist topic to the Upgrading section to complement the existing upgrade procedure pages</td>
+        <td>New file under upgrade section</td>
+        <td>Medium</td>
+        <td>Writer + SME</td>
+      </tr>
+      <tr class="pass">
+        <td>24</td>
+        <td>Add monitoring and alerting coverage to the Monitoring Applications section — currently limited to Platform Monitoring, log4j, and diagnostics; capacity planning and alerting configuration are not covered</td>
+        <td>New topics under <code>manage-monitor-applications.adoc</code></td>
+        <td>Medium</td>
+        <td>Writer + SME</td>
+      </tr>
+      <tr class="pass">
+        <td>25</td>
+        <td>Verify H4 markup in custom-ingress-configuration.adoc and migrate-log-forwarding.adoc — "====" lines may be example block delimiters (AsciiDoc collapsible blocks), not H4 headings; confirm rendering and correct if needed</td>
+        <td><code>custom-ingress-configuration.adoc</code>, <code>migrate-log-forwarding.adoc</code></td>
+        <td>Small</td>
+        <td>Writer/Dev</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  function filterActions(priority) {
+    const allRows = document.querySelectorAll('#actions .filterable tr');
+    document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    event.target.classList.add('active');
+
+    if (priority === 'all') {
+      allRows.forEach(r => r.style.display = '');
+      document.querySelectorAll('#actions h3').forEach(h => h.style.display = '');
+      return;
+    }
+
+    // Hide all rows first
+    allRows.forEach(r => r.style.display = 'none');
+
+    // Show matching rows
+    document.querySelectorAll('#actions .filterable.' + priority + ' tr').forEach(r => {
+      r.style.display = '';
+    });
+
+    // Show/hide section headers based on priority
+    document.querySelectorAll('#actions h3').forEach(h => {
+      const text = h.textContent.toLowerCase();
+      if (priority === 'p1' && text.includes('p1')) h.style.display = '';
+      else if (priority === 'p2' && text.includes('p2')) h.style.display = '';
+      else if (priority === 'p3' && text.includes('p3')) h.style.display = '';
+      else h.style.display = 'none';
+    });
+  }
+</script>
+</body>
+</html>

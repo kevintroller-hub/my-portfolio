@@ -14,6 +14,10 @@ Takes a GitHub issue that requests a documentation change and carries it all the
 
 The skill never invents product behavior. If the details aren't written down anywhere, it says so and stops, because a wrong doc is worse than a missing one.
 
+## Impact
+
+A draft takes **3–7 minutes**, depending on how complex the request is. That time includes analyzing the issue, searching for existing content in other tools, and drafting the doc update.
+
 ## How to use
 
 ```
