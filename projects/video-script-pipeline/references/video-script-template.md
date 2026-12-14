@@ -12,7 +12,7 @@ Before production can start, complete all fields and confirm all checklist items
 | **Username** | |
 | **Password** | |
 | **Is 2FA enabled?** | |
-| **Video destination** | Help topic, in-app, Trailhead, devdoc |
+| **Video destination** | Help topic, in-app, learning site, devdoc |
 | **Slack channel** | [Video team will add] #cx-video |
 | **Stakeholders** | List all stakeholders who will be part of the final approval (writers, PMs). All stakeholders should be added to the Slack channel. |
 | **Project #** | [Video team will add] |
