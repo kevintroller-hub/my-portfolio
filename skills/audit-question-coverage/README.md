@@ -21,6 +21,10 @@ The scope can be a whole doc set, a few pages, or a single page. The report form
 
 An audit of one page or section takes **3–5 minutes**, compared with **4–6 hours** by hand. Most of that saving comes from searching the other sources (support channels, forums, autocomplete, and retrieval indexes) in one pass.
 
+## Example output
+
+[Webhook Retries question coverage audit (demo)](examples/webhook-retries-question-coverage-audit-demo.html) shows the report format: summary stats, a search box and coverage filters, terminology and vocabulary gaps, question patterns, agent readiness, questions grouped by page with Partial and Missing badges, a keywords line to paste, a full action list, and the sources searched. The product, questions, and sources are fictional. To view it, download the file and open it in a browser.
+
 ## How to use
 
 ```
@@ -35,4 +39,5 @@ What are users asking about the on-premises runtime docs, and where are the gaps
 | `references/output-template.md` | Report template |
 | `references/where-to-search.md` | Sources to mine for real questions |
 | `scripts/render-html.py` | Renders the report as HTML |
+| `examples/` | A demo report with fictional data |
 | `evals/evals.json` | Test prompts for the skill |

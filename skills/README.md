@@ -28,7 +28,7 @@ Every skill lives in its own folder with a `SKILL.md` (the instructions the agen
 | --- | --- | --- | --- |
 | [review-release-notes](review-release-notes/) | Reviews release notes for guideline compliance, user-benefit focus, and items that belong in more than one section. | — | — |
 | [create-content-audit](create-content-audit/) | Runs a seven-phase content audit on an AsciiDoc docs repo: structure, quality, SEO, gaps, reuse, AI readability, and action items. Versions for Claude and Cursor. | 10–15 min per repo (vs. ~48 h by hand) | [Content audit](create-content-audit/examples/runtime-platform-content-audit.html) |
-| [audit-question-coverage](audit-question-coverage/) | Measures docs against the questions, tasks, and terms that users and AI agents actually search, and reports the gaps. | 3–5 min per page (vs. 4–6 h by hand) | — |
+| [audit-question-coverage](audit-question-coverage/) | Measures docs against the questions, tasks, and terms that users and AI agents actually search, and reports the gaps. | 3–5 min per page (vs. 4–6 h by hand) | [Coverage audit (demo)](audit-question-coverage/examples/webhook-retries-question-coverage-audit-demo.html) |
 | [cx-content-ai-optimize](cx-content-ai-optimize/) | Makes an existing doc AI-ready, section by section, so RAG systems, doc MCP servers, and web assistants retrieve and cite it well. | — | — |
 | [cx-ui-text-json-review](cx-ui-text-json-review/) | Reviews UI text strings in a JSON labels file against style and voice standards, then commits the changes and opens a PR. | — | — |
 

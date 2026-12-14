@@ -80,7 +80,7 @@ Each case follows the same template, created with my [create-portfolio-case](ski
 | Skill | What it automates | Time with the skill | Time by hand | Example |
 | --- | --- | --- | --- | --- |
 | [create-content-audit](skills/create-content-audit/) | A seven-phase audit of a whole docs repository | 10–15 minutes | About 48 hours | [Content audit report](skills/create-content-audit/examples/runtime-platform-content-audit.html) |
-| [audit-question-coverage](skills/audit-question-coverage/) | Measuring one page or section against real user and agent questions, across several sources | 3–5 minutes | 4–6 hours | — |
+| [audit-question-coverage](skills/audit-question-coverage/) | Measuring one page or section against real user and agent questions, across several sources | 3–5 minutes | 4–6 hours | [Coverage audit (demo)](skills/audit-question-coverage/examples/webhook-retries-question-coverage-audit-demo.html) |
 | [draft-doc-from-issue](skills/draft-doc-from-issue/) | Analyzing a doc request, finding existing content, and drafting the update | 3–7 minutes | — | — |
 | [create-video-script](skills/create-video-script/) | Turning one doc page into a video script | — | — | [Video script](skills/create-video-script/examples/alerts-in-management-console-video-script.md) |
 

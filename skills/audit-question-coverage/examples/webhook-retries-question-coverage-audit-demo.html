@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Webhook Retries: Question Coverage Audit (Demo)</title><style>
+:root{--fg:#1c1e21;--muted:#5b6570;--line:#e3e6ea;--bg:#fff;--sub:#f7f8fa;
+--miss:#b42318;--missbg:#fef3f2;--part:#b54708;--partbg:#fffaeb;--cov:#067647;--covbg:#ecfdf3;--accent:#0b5cad}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+#wrap{display:flex;align-items:flex-start;max-width:1500px;margin:0 auto}
+#toc{position:sticky;top:0;height:100vh;overflow-y:auto;flex:0 0 290px;padding:22px 16px;border-right:1px solid var(--line);background:var(--sub)}
+#toc h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 10px}
+#toc a{display:block;padding:4px 8px;color:var(--fg);text-decoration:none;border-radius:5px;font-size:13.5px}
+#toc a:hover{background:#eaecf0}
+#toc a.l3{padding-left:20px;color:var(--muted);font-size:12.5px}
+#toc a.active{background:#e4edf7;color:var(--accent);font-weight:600}
+main{flex:1;min-width:0;padding:28px 40px 120px;max-width:1100px}
+h1{font-size:27px;line-height:1.25;margin:0 0 6px}
+h2{font-size:21px;margin:44px 0 12px;padding-top:14px;border-top:2px solid var(--line)}
+h3{font-size:16px;margin:26px 0 10px}
+p{margin:11px 0}
+code{font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--sub);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+a{color:var(--accent)}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+th{background:var(--sub);font-weight:600;font-size:12.5px}
+tbody tr:nth-child(even){background:#fcfcfd}
+table.questions td.num{width:44px;color:var(--muted);text-align:right}
+table.questions td.cov{width:132px;white-space:nowrap}
+table.keywords{background:#fbfcfe}
+table.keywords th:first-child,table.keywords td:first-child{width:230px}
+blockquote{margin:14px 0;padding:11px 16px;background:var(--sub);border-left:3px solid #c8cdd4;border-radius:0 6px 6px 0;font-size:13.5px}
+blockquote p:first-child{margin-top:0}blockquote p:last-child{margin-bottom:0}
+.badge{display:inline-block;padding:2px 9px;border-radius:11px;font-size:11.5px;font-weight:650;border:1px solid}
+.badge.missing{color:var(--miss);background:var(--missbg);border-color:#fecdc9}
+.badge.partial{color:var(--part);background:var(--partbg);border-color:#fedf89}
+.badge.covered{color:var(--cov);background:var(--covbg);border-color:#abefc6}
+.note{color:var(--muted);font-size:11.5px}
+#bar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.97);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:12px 0 13px;margin-bottom:8px}
+#bar .row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+#q{flex:1;min-width:230px;padding:8px 12px;border:1px solid #ccd2d9;border-radius:7px;font-size:14px}
+#q:focus{outline:2px solid #b6d4f0;border-color:var(--accent)}
+.chip{padding:6px 13px;border:1px solid #ccd2d9;border-radius:16px;background:#fff;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--muted)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip.on.missing{background:var(--miss);border-color:var(--miss)}
+.chip.on.partial{background:var(--part);border-color:var(--part)}
+.chip.on.covered{background:var(--cov);border-color:var(--cov)}
+.chip .n{opacity:.6;font-weight:400;margin-left:2px}
+.chip.on .n{opacity:.85}
+#stats{display:flex;gap:20px;flex-wrap:wrap;margin:16px 0 4px;padding:14px 16px;background:var(--sub);border:1px solid var(--line);border-radius:9px}
+#stats div{min-width:74px}
+#stats b{display:block;font-size:21px;line-height:1.2}
+#stats span{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.group>h3{cursor:pointer;user-select:none;display:flex;align-items:center;gap:7px}
+.group>h3:hover{color:var(--accent)}
+.chev{font-size:11px;color:var(--muted);transition:transform .15s;display:inline-block}
+.group.closed .chev{transform:rotate(-90deg)}
+.group.closed .gbody{display:none}
+.gcount{margin-left:auto;font-size:11.5px;color:var(--muted);font-weight:400}
+.hidden{display:none!important}
+#empty{display:none;padding:26px;text-align:center;color:var(--muted);background:var(--sub);border-radius:9px;margin-top:18px}
+#toTop{position:fixed;right:22px;bottom:22px;padding:9px 14px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.09);font-size:13px}
+@media print{#toc,#bar,#toTop{display:none}main{max-width:none;padding:0}.group.closed .gbody{display:block}}
+@media(max-width:1000px){#toc{display:none}main{padding:20px}}
+</style></head><body>
+<div id="wrap">
+<nav id="toc"><h2>Contents</h2><a class="l2" href="#1-audit-results">1. Audit results</a><a class="l3" href="#1-1-terminology">1.1 Terminology</a><a class="l3" href="#1-2-vocabulary-gaps">1.2 Vocabulary gaps</a><a class="l3" href="#1-3-metadata-gaps">1.3 Metadata gaps</a><a class="l3" href="#1-4-question-patterns">1.4 Question patterns</a><a class="l3" href="#1-5-agent-readiness">1.5 Agent readiness</a><a class="l2" href="#2-user-questions-and-coverage">2. User questions and coverage</a><a class="l3" href="#2-1-configure-webhook-retries-adoc-configuring-webhook-retries-and-timeouts">2.1 → configure-webhook-retries.adoc — Configuring Webhook Retries and Timeouts</a><a class="l3" href="#2-2-cross-cutting-signature-verification-and-the-event-reference">2.2 → CROSS-CUTTING: Signature verification and the event reference</a><a class="l2" href="#3-actions">3. Actions</a><a class="l3" href="#3-1-create-new-pages">3.1 Create new pages</a><a class="l3" href="#3-2-fill-the-gaps-in-existing-pages">3.2 Fill the gaps in existing pages</a><a class="l3" href="#3-3-resolve-the-cross-cutting-gaps">3.3 Resolve the cross-cutting gaps</a><a class="l3" href="#3-4-fix-titles-keywords-and-terminology">3.4 Fix titles, keywords, and terminology</a><a class="l3" href="#3-5-make-the-content-work-for-ai-agents">3.5 Make the content work for AI agents</a><a class="l2" href="#4-sources-searched">4. Sources searched</a></nav>
+<main>
+<div style="padding:10px 14px;margin:0 0 14px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;font-size:13px"><strong>Demo report.</strong> Nimbus, its pages, and every question, quote, and source below are fictional. This file shows the format and structure the <code>audit-question-coverage</code> skill returns.</div>
+<h1>Webhook Retries: Question Coverage Audit</h1>
+<div id="stats">
+ <div><b>8</b><span>Open questions</span></div>
+ <div><b style="color:var(--miss)">3</b><span>Missing</span></div>
+ <div><b style="color:var(--part)">5</b><span>Partial</span></div>
+ <div><b>1</b><span>Page groups</span></div>
+</div>
+<div id="bar"><div class="row">
+ <input id="q" type="search" placeholder="Search questions, terms, error strings…" aria-label="Search">
+ <button class="chip missing" data-cov="missing">Missing <span class="n">3</span></button>
+ <button class="chip partial" data-cov="partial">Partial <span class="n">5</span></button>
+ <button class="chip" id="clear">Clear</button>
+ <button class="chip" id="collapse">Collapse all</button>
+</div></div>
+<div id="empty">No questions match. Clear the filters to see everything.</div>
+<p>This audit collects the questions, tasks, and words people use for Nimbus webhook retries, timeouts, and delivery failures, then checks them against one page. It does not score prose, structure, or readability. That is a separate prose review.</p>
+<p><strong>Compiled:</strong> 14 December 2026 <strong>Scope:</strong> Configuring Webhook Retries and Timeouts (<code>pages/configure-webhook-retries.adoc</code>), Nimbus Events component, version 2.x</p>
+<h2 id="1-audit-results">1. Audit results</h2>
+<p>These five measures describe the page as a whole. Unanswered questions and the keyword line to paste sit in User questions and coverage.</p>
+<h3 id="1-1-terminology">1.1 Terminology</h3>
+<p>The component title is Nimbus Events, and the console labels on this page are Delivery, Retry Policy, Max Attempts, Backoff, Timeout, and Dead-Letter Queue. Those labels carry most of the demand. The gap is the extra words people use, such as retry storm, exponential backoff, DLQ, and <code>retryPolicy</code>, which belong in <code>:keywords:</code>.</p>
+<table class="data">
+<thead><tr>
+<th>Surface</th>
+<th>Use</th>
+<th>Never write</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Titles, headings, prose</td>
+<td>Nimbus Events, webhook, delivery attempt, retry policy, backoff, timeout, dead-letter queue</td>
+<td>hook (alone), callback when you mean webhook, retry when you mean redelivery</td>
+</tr>
+<tr>
+<td><code>:keywords:</code> and redirects</td>
+<td><code>webhook retry, retryPolicy, exponential backoff, retry storm, DLQ, dead letter, delivery timeout, 504 webhook, idempotency key, redelivery, replay events</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>On this page, retry policy appears 11 times and timeout 8 times, while exponential backoff, DLQ, idempotency key, redelivery, and replay appear 0 times. Search autocomplete completes "nimbus webhook" to "nimbus webhook retry" and "nimbus webhook timeout". Those figures are AsciiDoc occurrences and autocomplete strings, not search volume.</p>
+<p><strong>Terms that mislead unless qualified.</strong> Each row is a word a reader will take the wrong way if it stands alone.</p>
+<table class="data">
+<thead><tr>
+<th>Term</th>
+<th>What to do</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Attempt</td>
+<td>State that the first delivery counts as attempt 1, so Max Attempts 5 means 4 retries.</td>
+</tr>
+<tr>
+<td>Timeout</td>
+<td>Separate the 10-second response timeout from the 24-hour retry window.</td>
+</tr>
+<tr>
+<td>Backoff</td>
+<td>Name the formula. Readers assume fixed intervals when the page says only backoff.</td>
+</tr>
+<tr>
+<td>Redelivery</td>
+<td>Distinguish automatic retries from a manual redelivery started in the console.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="1-2-vocabulary-gaps">1.2 Vocabulary gaps</h3>
+<p>These terms appear in forum posts, the API reference, or autocomplete and appear zero times on this page.</p>
+<p><code>exponential backoff</code> · <code>DLQ</code> · <code>dead letter</code> · <code>idempotency key</code> · <code>redelivery</code> · <code>replay events</code> · <code>retry storm</code> · <code>504 webhook</code> · <code>retryPolicy</code></p>
+<p>The largest gap is idempotency key. Forum threads use it for duplicate deliveries, and the page never mentions it.</p>
+<h3 id="1-3-metadata-gaps">1.3 Metadata gaps</h3>
+<p>The page has a description attribute but no keywords line.</p>
+<ol><li><strong>The page has no <code>:keywords:</code> line, so it carries none of the synonyms above.</strong></li><li><strong>The <code>:description:</code> attribute names retries but not timeouts or the dead-letter queue.</strong></li><li><strong>The terms in Vocabulary gaps are absent from this page.</strong> <code>retryPolicy</code> appears only in the API reference.</li></ol>
+<h3 id="1-4-question-patterns">1.4 Question patterns</h3>
+<p>People ask why they get the same event twice, how long Nimbus keeps trying, and where failed events go. Write headings in those shapes, because a heading is the chunk an agent retrieves.</p>
+<table class="data">
+<thead><tr>
+<th>Question shape</th>
+<th>Example from the corpus</th>
+<th>Source</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>"Why did I get the same event twice?"</td>
+<td>"Our handler processed the same order event twice after a slow response"</td>
+<td>Community forum, fictional thread, 2 Nov 2026</td>
+</tr>
+<tr>
+<td>"How long does Nimbus keep retrying?"</td>
+<td>"Does it stop after 5 tries or after a day?"</td>
+<td>Community forum, fictional thread, 18 Oct 2026</td>
+</tr>
+<tr>
+<td>"Where do failed events go?"</td>
+<td>The only completion of "nimbus webhook dead"</td>
+<td>Search autocomplete, 14 Dec 2026</td>
+</tr>
+<tr>
+<td>"nimbus webhook timeout"</td>
+<td>Completion of "nimbus webhook"</td>
+<td>Search autocomplete, 14 Dec 2026</td>
+</tr>
+</tbody>
+</table>
+<h3 id="1-5-agent-readiness">1.5 Agent readiness</h3>
+<p>This is how the published retrieval surface behaves for an assistant, from files fetched on 14 Dec 2026. The fixes are in Actions.</p>
+<table class="data">
+<thead><tr>
+<th>What we found</th>
+<th>What to do</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>The product index lists the page by title only, and the title omits timeout. Autocomplete completes "nimbus webhook" to "timeout".</td>
+<td>Put Timeouts in the H1 so the index entry is selectable for that query.</td>
+</tr>
+<tr>
+<td>The backoff schedule is an image with no alt text, so an agent cannot read the retry intervals.</td>
+<td>Replace the image with a table of attempt numbers and delays.</td>
+</tr>
+<tr>
+<td>The retry limits live in a partial that only renders on the console page.</td>
+<td>Include the limits table on this page too.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-user-questions-and-coverage">2. User questions and coverage</h2>
+<p>Questions are grouped under the page that should answer them. Five questions this page already answers are left out: setting Max Attempts, changing the timeout, viewing delivery history, disabling a webhook, and the status codes that count as success. Every row below is still open.</p>
+<table class="data">
+<thead><tr>
+<th>Notation</th>
+<th>Meaning</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><strong>[V]</strong></td>
+<td>Verbatim. Quoted exactly as written, typos included, because the wording is the evidence.</td>
+</tr>
+<tr>
+<td><strong>[D]</strong></td>
+<td>Derived. Summarises a cluster of similar questions circling the same missing fact.</td>
+</tr>
+<tr>
+<td><strong>Partial</strong></td>
+<td>The page touches the topic, but the reader still has to infer the answer.</td>
+</tr>
+<tr>
+<td><strong>Missing</strong></td>
+<td>Nothing in scope answers it.</td>
+</tr>
+<tr>
+<td><code>file.adoc</code> — Title</td>
+<td>An existing page. Fix it: add the answers, update the keywords.</td>
+</tr>
+<tr>
+<td><strong>CROSS-CUTTING</strong></td>
+<td>Questions spanning several pages. Decide where the content lives first.</td>
+</tr>
+</tbody>
+</table>
+<section class="group" id="2-1-configure-webhook-retries-adoc-configuring-webhook-retries-and-timeouts"><h3 class="toggle" tabindex="0"><span class="chev">▾</span>2.1 → <code>configure-webhook-retries.adoc</code> — Configuring Webhook Retries and Timeouts<span class="gcount"></span></h3><div class="gbody">
+<table class="keywords">
+<thead><tr>
+<th><code>:keywords:</code></th>
+<th>Terms</th>
+</tr></thead>
+<tbody>
+<tr><td>In the page today</td><td><em>(no keywords line)</em></td></tr>
+<tr><td>What users and agents type</td><td><code>webhook retry</code> · <code>exponential backoff</code> · <code>DLQ</code> · <code>dead letter</code> · <code>idempotency key</code> · <code>redelivery</code> · <code>replay events</code> · <code>504 webhook</code></td></tr>
+<tr><td><strong>Add</strong></td><td><code>webhook retry, retryPolicy, exponential backoff, retry storm, DLQ, dead letter, delivery timeout, 504 webhook, idempotency key, redelivery, replay events</code></td></tr>
+</tbody>
+</table>
+<table class="questions">
+<thead><tr>
+<th>#</th>
+<th>Question</th>
+<th>Coverage</th>
+</tr></thead>
+<tbody>
+<tr class="q" data-cov="missing">
+<td class="num">1</td>
+<td><strong>[V]</strong> "Our handler processed the same order event twice after a slow response. Is Nimbus sending duplicates?" — a developer, community forum, 2 Nov 2026 </td>
+<td class="cov"><span class="badge missing">Missing</span> <span class="note">the page never says delivery is at-least-once or mentions the idempotency key header</span></td>
+</tr>
+<tr class="q" data-cov="partial">
+<td class="num">2</td>
+<td><strong>[V]</strong> "Does it stop after 5 tries or after a day?" — an admin, community forum, 18 Oct 2026 </td>
+<td class="cov"><span class="badge partial">Partial</span> <span class="note">the page gives Max Attempts and never states the 24-hour retry window</span></td>
+</tr>
+<tr class="q" data-cov="partial">
+<td class="num">3</td>
+<td><strong>[D]</strong> What are the actual delays between attempts? Derived from three threads asking for the backoff schedule. </td>
+<td class="cov"><span class="badge partial">Partial</span> <span class="note">the schedule is in an image with no alt text</span></td>
+</tr>
+<tr class="q" data-cov="missing">
+<td class="num">4</td>
+<td><strong>[D]</strong> Where do events go after the last attempt fails, and how do I replay them? Derived from the autocomplete string "nimbus webhook dead". </td>
+<td class="cov"><span class="badge missing">Missing</span> <span class="note">the Dead-Letter Queue label appears in a screenshot only</span></td>
+</tr>
+<tr class="q" data-cov="partial">
+<td class="num">5</td>
+<td><strong>[V]</strong> "we return 200 after 12 seconds and it still retries" — a developer, community forum, 27 Nov 2026 </td>
+<td class="cov"><span class="badge partial">Partial</span> <span class="note">the page lists the timeout and does not say a late 200 counts as a failure</span></td>
+</tr>
+<tr class="q" data-cov="partial">
+<td class="num">6</td>
+<td><strong>[D]</strong> Does a 429 response slow the retries down? Derived from two threads about rate-limited receivers. </td>
+<td class="cov"><span class="badge partial">Partial</span> <span class="note">the page lists retryable status codes and does not describe Retry-After handling</span></td>
+</tr>
+</tbody>
+</table>
+</div></section><section class="group" id="2-2-cross-cutting-signature-verification-and-the-event-reference"><h3 class="toggle" tabindex="0"><span class="chev">▾</span>2.2 → CROSS-CUTTING: Signature verification and the event reference<span class="gcount"></span></h3><div class="gbody">
+<table class="questions">
+<thead><tr>
+<th>#</th>
+<th>Question</th>
+<th>Coverage</th>
+</tr></thead>
+<tbody>
+<tr class="q" data-cov="missing">
+<td class="num">1</td>
+<td><strong>[D]</strong> Is the signature the same on a retry, or is it re-signed? Derived from the signing page and two forum threads about replay protection. </td>
+<td class="cov"><span class="badge missing">Missing</span> <span class="note">neither this page nor the signing page says whether the timestamp changes on retry</span></td>
+</tr>
+<tr class="q" data-cov="partial">
+<td class="num">2</td>
+<td><strong>[D]</strong> Which event types are retried at all? Derived from the event reference, which marks some events as fire-and-forget. </td>
+<td class="cov"><span class="badge partial">Partial</span> <span class="note">the event reference has the flag and this page does not link to it</span></td>
+</tr>
+</tbody>
+</table>
+</div></section>
+<h2 id="3-actions">3. Actions</h2>
+<p>This is the complete worklist. Every item traces to a finding above.</p>
+<h3 id="3-1-create-new-pages">3.1 Create new pages</h3>
+<p><strong>What we found.</strong> One question cluster, replaying failed events, has no home and needs its own task page.</p>
+<p><strong>What to do.</strong></p>
+<table class="data">
+<thead><tr>
+<th>Create</th>
+<th>Must cover</th>
+<th>Evidence</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><code>replay-failed-webhooks.adoc</code> — Replaying Failed Webhook Events</td>
+<td>Where failed events go, how long they stay in the dead-letter queue, and how to replay one event or a batch</td>
+<td>Question 2.1-4 and the autocomplete string "nimbus webhook dead"</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3-2-fill-the-gaps-in-existing-pages">3.2 Fill the gaps in existing pages</h3>
+<p><strong>What we found.</strong> The procedures for setting attempts and timeouts are on the page. Five questions are still partial or missing.</p>
+<p><strong>What to do.</strong></p>
+<table class="data">
+<thead><tr>
+<th>Page</th>
+<th>Add</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><code>configure-webhook-retries.adoc</code></td>
+<td>State that delivery is at-least-once, and show how to use the idempotency key header to drop duplicates.</td>
+</tr>
+<tr>
+<td><code>configure-webhook-retries.adoc</code></td>
+<td>State that retries stop at Max Attempts or after 24 hours, whichever comes first.</td>
+</tr>
+<tr>
+<td><code>configure-webhook-retries.adoc</code></td>
+<td>Replace the backoff image with a table of attempt numbers and delays.</td>
+</tr>
+<tr>
+<td><code>configure-webhook-retries.adoc</code></td>
+<td>State that a response after the 10-second timeout counts as a failure, even if it is a 200.</td>
+</tr>
+<tr>
+<td><code>configure-webhook-retries.adoc</code></td>
+<td>Describe how a 429 with a Retry-After header changes the next delay.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3-3-resolve-the-cross-cutting-gaps">3.3 Resolve the cross-cutting gaps</h3>
+<p><strong>What we found.</strong> Two gaps are shared with pages that already exist.</p>
+<p><strong>What to do.</strong></p>
+<table class="data">
+<thead><tr>
+<th>Gap</th>
+<th>Action</th>
+<th>Likely owner</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Whether retries are re-signed</td>
+<td>State it once on the signing page and link to it from this page</td>
+<td><code>verify-webhook-signatures.adoc</code></td>
+</tr>
+<tr>
+<td>Which events are retried</td>
+<td>Link the fire-and-forget flag in the event reference from this page. Do not copy the list</td>
+<td>This page for the link. The event reference owns the list</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3-4-fix-titles-keywords-and-terminology">3.4 Fix titles, keywords, and terminology</h3>
+<p><strong>What we found.</strong> The page has no keywords line, and its H1 does not contain timeout.</p>
+<p><strong>What to do.</strong></p>
+<table class="data">
+<thead><tr>
+<th>Action</th>
+<th>Why</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Keep the title "Configuring Webhook Retries and Timeouts" and add Timeouts to the nav label</td>
+<td>The nav label says only Retries, and autocomplete completes to timeout</td>
+</tr>
+<tr>
+<td>Paste the <code>:keywords:</code> line from the page group</td>
+<td>DLQ, idempotency key, and redelivery appear 0 times</td>
+</tr>
+<tr>
+<td>Apply the two terminology tables</td>
+<td>Attempt, timeout, and backoff are the labels readers misread</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Error strings absent from our docs today:</strong> <code>Delivery failed: timeout after 10000 ms</code> · <code>Webhook disabled after repeated failures</code></p>
+<h3 id="3-5-make-the-content-work-for-ai-agents">3.5 Make the content work for AI agents</h3>
+<p><strong>What we found.</strong> Each agent-readiness row has a page edit.</p>
+<p><strong>What to do.</strong></p>
+<table class="data">
+<thead><tr>
+<th>Action</th>
+<th>Why</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Add Timeouts to the nav label and keep it in the H1</td>
+<td>The product index lists bare titles</td>
+</tr>
+<tr>
+<td>Replace the backoff image with a table</td>
+<td>An agent cannot read intervals from an image</td>
+</tr>
+<tr>
+<td>Include the limits table on this page</td>
+<td>An agent that retrieves only this page misses the limits</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-sources-searched">4. Sources searched</h2>
+<p>Each row is enough to trace a finding or run the search again. Counts below are what that search returned, not search volume.</p>
+<table class="data">
+<thead><tr>
+<th>#</th>
+<th>Source</th>
+<th>Scope / what was run</th>
+<th>Yield</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Community forum</td>
+<td>Search for webhook retry, duplicate event, timeout, and dead letter in the Nimbus Events category</td>
+<td>9 threads. Duplicates, the retry window, and late responses were the top three topics</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Support ticket summaries</td>
+<td>Closed tickets tagged webhooks in the last 6 months, read as summaries only</td>
+<td>Duplicate deliveries and the 24-hour window came up most often</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Search autocomplete</td>
+<td>Suggestions for "nimbus webhook", "nimbus webhook dead", and "webhook retry"</td>
+<td>"retry", "timeout", and "dead letter queue"</td>
+</tr>
+<tr>
+<td>4</td>
+<td>API reference</td>
+<td>The <code>retryPolicy</code> object and the event reference</td>
+<td><code>retryPolicy</code> fields are documented there and not on this page</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Repo greps</td>
+<td>Term counts on <code>configure-webhook-retries.adoc</code> and across the component</td>
+<td>No keywords line. DLQ and idempotency key appear 0 times in the component</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Retrieval index</td>
+<td>A fetch of the product index and the page's published markdown</td>
+<td>The index lists the page by bare title. The backoff image has no alt text</td>
+</tr>
+</tbody>
+</table>
+</main></div>
+<button id="toTop">↑ Top</button>
+<script>
+const q=document.getElementById('q'),chips=[...document.querySelectorAll('.chip[data-cov]')],
+ groups=[...document.querySelectorAll('.group')],rows=[...document.querySelectorAll('tr.q')];
+let active=new Set();
+function apply(){
+ const t=q.value.trim().toLowerCase();
+ rows.forEach(r=>{
+ const okCov=!active.size||active.has(r.dataset.cov);
+ const okTxt=!t||r.textContent.toLowerCase().includes(t);
+ r.classList.toggle('hidden',!(okCov&&okTxt));
+ });
+ let shown=0;
+ groups.forEach(g=>{
+ const rs=[...g.querySelectorAll('tr.q')];
+ const vis=rs.filter(r=>!r.classList.contains('hidden')).length;
+ const c=g.querySelector('.gcount');
+ if(rs.length)c.textContent=vis===rs.length?`${rs.length} questions`:`${vis} of ${rs.length}`;
+ const hide=rs.length>0&&vis===0&&(t||active.size);
+ g.classList.toggle('hidden',hide);
+ if(!hide)shown++;
+ if((t||active.size)&&vis>0)g.classList.remove('closed');
+ });
+ document.getElementById('empty').style.display=shown?'none':'block';
+}
+q.addEventListener('input',apply);
+chips.forEach(c=>c.addEventListener('click',()=>{
+ const v=c.dataset.cov;
+ active.has(v)?active.delete(v):active.add(v);
+ c.classList.toggle('on');apply();
+}));
+document.getElementById('clear').addEventListener('click',()=>{
+ q.value='';active.clear();chips.forEach(c=>c.classList.remove('on'));apply();
+});
+document.querySelectorAll('.group>h3').forEach(h=>{
+ const t=()=>h.parentElement.classList.toggle('closed');
+ h.addEventListener('click',t);
+ h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t();}});
+});
+document.getElementById('collapse').addEventListener('click',()=>{
+ const anyOpen=groups.some(g=>!g.classList.contains('closed'));
+ groups.forEach(g=>g.classList.toggle('closed',anyOpen));
+ document.getElementById('collapse').textContent=anyOpen?'Expand all':'Collapse all';
+});
+const links=[...document.querySelectorAll('#toc a')];
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){
+ links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id));}});},
+ {rootMargin:'-70px 0px -75% 0px'});
+document.querySelectorAll('h2[id],h3[id]').forEach(h=>obs.observe(h));
+document.getElementById('toTop').addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+apply();
+</script></body></html>
